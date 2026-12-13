@@ -1,124 +1,111 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080609"><meta name="description" content="MONNT HUB — Digital Community Platform">
-<title>MONNT HUB</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10090d">
+<meta name="description" content="MONNT HUB — One Hub. All Services.">
+<title>MONNT HUB — One Hub. All Services.</title>
 <style>
-:root{color-scheme:dark;--red:#e21c3b;--hot:#ff5268;--ember:#ff8a3d;--bg:#080609}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-body{overflow:hidden}
-#site{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#251018 0,#110b10 39%,#080609 78%);opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 1.5s cubic-bezier(.2,.75,.2,1)}
-#site.show{opacity:1;transform:scale(1)}
-.home-label{font-size:clamp(2rem,6vw,4.5rem);font-weight:650;letter-spacing:.08em;text-shadow:0 0 34px #e21c3b45}
-#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#1b0b11 0,#090609 57%,#030304 100%);transition:opacity .85s ease}
-#intro.done{opacity:0;pointer-events:none}
-.stage{position:relative;width:min(82vmin,700px);height:min(82vmin,700px);min-width:290px;min-height:290px;isolation:isolate}
-.aura{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle,#e21c3b20 0,transparent 69%);filter:blur(16px);animation:auraPulse 3s ease-in-out infinite alternate}
-.outer-ring{position:absolute;inset:5%;border:2px solid #a8122d;border-radius:50%;box-shadow:0 0 13px #f52c4e88,0 0 50px #d20f343b,inset 0 0 25px #e21c3b25;opacity:0;transform:scale(.84);animation:ringIn 1.2s .2s forwards}
-.outer-ring:before,.outer-ring:after{content:"";position:absolute;inset:11px;border:1px solid #ff526866;border-radius:50%}
-.outer-ring:after{inset:-12px;border-color:#e21c3b45}
-.inner-ring{position:absolute;inset:24%;border:1px solid #ff52685c;border-radius:50%;box-shadow:0 0 28px #e21c3b35,inset 0 0 25px #e21c3b20;opacity:0;animation:fadeIn .8s 1s forwards}
-.mechanism{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px #e21c3b60)}
-#rotor{transform-origin:300px 300px;animation:spinSequence 6.35s 1.05s cubic-bezier(.08,.55,.25,1) forwards}
-.petal{transition:transform 1.7s cubic-bezier(.16,.82,.18,1);transform-box:fill-box;transform-origin:300px 300px}
-
-.core{position:absolute;inset:35%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#39111d,#10080d 72%);border:1px solid #fa536c85;box-shadow:0 0 35px #ed234c66,inset 0 0 24px #ed234c35;opacity:0;animation:fadeIn 1s 1.25s forwards}
-.core:before,.core:after{content:"";position:absolute;border:1px solid #ff52684d;border-radius:50%;inset:9%}
-.core:after{inset:-8%;border-color:#ff52682b}
-.core-light{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff,0 0 28px #ff425d,0 0 54px #e21c3b}
-.phoenix{position:absolute;z-index:4;width:clamp(100px,18vmin,154px);left:50%;top:8%;transform:translate(-50%,-50%) scale(.7);opacity:0;filter:drop-shadow(0 0 9px #58caff) drop-shadow(0 0 19px #e21c3b);animation:perch .9s 6.75s cubic-bezier(.2,.8,.2,1) forwards}
-.phoenix svg{display:block;width:100%;height:auto;overflow:visible}
-.phoenix .wing{transform-box:fill-box;transform-origin:50% 82%}
-.phoenix.fly{animation:phoenixFlight 1.9s cubic-bezier(.2,.65,.2,1) forwards}
-.phoenix.fly .wing.left{animation:flapLeft .22s 7}
-.phoenix.fly .wing.right{animation:flapRight .22s 7}
-.flame{position:absolute;z-index:3;left:50%;top:7%;width:130px;height:150px;opacity:0;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#fff8c4 0,#ffae3d 20%,#f03a38 43%,transparent 72%);filter:blur(12px);pointer-events:none}
-.flame.burst{animation:flameBurst 1.25s ease-out forwards}
-.zoom{position:absolute;z-index:2;inset:5%;border-radius:50%;background:#080609;clip-path:circle(0% at 50% 50%);transition:clip-path 1.6s cubic-bezier(.62,0,.18,1)}
-.zoom.reveal{clip-path:circle(150% at 50% 50%)}
-.scan{position:absolute;z-index:1;inset:5%;border-radius:50%;background:linear-gradient(110deg,transparent 38%,#ff52681a 49%,#fff4 50%,#ff52681a 51%,transparent 63%);transform:translateX(-130%) rotate(25deg);animation:scan 1.4s 1.8s ease-out forwards;pointer-events:none}
-.skip{position:fixed;z-index:10;right:22px;bottom:20px;border:1px solid #ffffff38;background:#100d12d9;color:#fff;padding:10px 16px;border-radius:999px;font:600 12px inherit;letter-spacing:.06em;cursor:pointer;backdrop-filter:blur(9px)}
-.skip:hover{border-color:#ff5268;background:#291019}
-@keyframes ringIn{to{opacity:1;transform:scale(1)}}@keyframes fadeIn{to{opacity:1}}@keyframes auraPulse{to{opacity:.65;transform:scale(1.08)}}
-@keyframes spinSequence{0%{transform:rotate(0)}5%{transform:rotate(2deg)}18%{transform:rotate(28deg)}38%{transform:rotate(190deg)}58%{transform:rotate(820deg)}78%{transform:rotate(1800deg)}100%{transform:rotate(1735deg)}}
-@keyframes perch{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes phoenixFlight{0%{opacity:1;left:50%;top:8%;transform:translate(-50%,-50%) scale(1)}30%{left:68%;top:2%;transform:translate(-50%,-50%) scale(1.08)}68%{left:104%;top:-5%;transform:translate(-50%,-50%) scale(.82)}100%{left:128%;top:-20%;transform:translate(-50%,-50%) scale(.28);opacity:0}}
-@keyframes flapLeft{50%{transform:rotate(-25deg) scaleY(.76)}}@keyframes flapRight{50%{transform:rotate(25deg) scaleY(.76)}}
-@keyframes flameBurst{0%{opacity:0;transform:translate(-50%,-43%) scale(.25)}24%{opacity:.95;transform:translate(-50%,-50%) scale(1.25)}100%{opacity:0;transform:translate(-50%,-68%) scale(1.9)}}
-@keyframes scan{to{transform:translateX(130%) rotate(25deg)}}
-@media(max-width:520px){.stage{width:94vmin;height:94vmin}.skip{right:12px;bottom:12px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+:root{color-scheme:dark;--bg:#0b080b;--panel:#151015;--panel2:#1c141a;--line:#ffffff17;--red:#b51f3d;--red2:#e33a59;--muted:#a99da4;--white:#f8f3f5;--shadow:0 24px 70px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#42101f55,transparent 36%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{min-height:100vh;display:flex;flex-direction:column}.topbar{height:76px;padding:0 clamp(18px,4vw,58px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b080bd9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}.left-tools,.right-tools{display:flex;align-items:center;gap:14px}.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#ffffff08;color:white;display:grid;place-items:center;position:relative}.icon-btn:hover{border-color:#d94360;background:#b51f3d20}.brand{font-weight:850;letter-spacing:.17em;font-size:15px}.brand small{display:block;color:#a99da4;font-size:9px;letter-spacing:.25em;font-weight:600;margin-top:4px}.notify-dot{position:absolute;right:7px;top:7px;width:7px;height:7px;background:#e33a59;border-radius:50%;box-shadow:0 0 10px #e33a59}.lang-btn{border:1px solid var(--line);border-radius:11px;background:transparent;color:#eee;padding:9px 12px;font-size:12px}.avatar-btn{width:39px;height:39px;border:1px solid #ffffff35;border-radius:50%;padding:0;overflow:hidden;background:#25141c;color:white;display:grid;place-items:center}.avatar-btn img{width:100%;height:100%;object-fit:cover}.main{width:min(1160px,calc(100% - 40px));margin:0 auto;flex:1;padding:54px 0 70px}.eyebrow{color:#ed6b83;font-size:11px;letter-spacing:.23em;font-weight:800;text-transform:uppercase}.hero{min-height:310px;border:1px solid #c83a5945;border-radius:25px;padding:clamp(28px,6vw,64px);display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(112deg,#271019ed 0%,#180f17ed 55%,#100c12ed 100%);box-shadow:var(--shadow)}.hero:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #e33a5929;border-radius:50%;right:-65px;top:-130px;box-shadow:0 0 0 24px #e33a5908,0 0 0 50px #e33a5906}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #e33a592c;border-radius:50%;right:0;top:-65px}.hero-content{max-width:670px;position:relative;z-index:1}.hero h1{font-size:clamp(36px,6vw,66px);line-height:1.04;letter-spacing:-.045em;margin:15px 0}.hero h1 span{color:#ef637c}.hero p{color:#c0b3ba;line-height:1.8;max-width:580px;margin:0 0 26px;font-size:15px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border-radius:12px;padding:12px 19px;border:1px solid transparent;font-weight:750;font-size:13px;display:inline-flex;align-items:center;gap:9px;justify-content:center;transition:.2s}.btn-primary{background:linear-gradient(135deg,#c32646,#8f1732);color:white;box-shadow:0 10px 28px #a51d3c44}.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn-secondary{border-color:#ffffff2b;background:#ffffff08;color:#f5edf0}.btn-secondary:hover{border-color:#d94360;background:#b51f3d20}.welcome-user{display:none;align-items:center;gap:12px;margin-top:22px;padding:12px 14px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff08;width:max-content;max-width:100%}.welcome-user img{width:38px;height:38px;border-radius:50%;object-fit:cover}.welcome-user strong{display:block;font-size:13px}.welcome-user small{color:var(--muted);font-size:11px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:46px 0 18px}.section-head h2{font-size:21px;margin:0 0 6px}.section-head p{color:var(--muted);font-size:12px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.service{border:1px solid var(--line);background:linear-gradient(145deg,#1a141a,#100d11);border-radius:17px;padding:21px;min-height:142px;transition:.2s;display:block}.service:hover{transform:translateY(-3px);border-color:#c33b594f;background:linear-gradient(145deg,#24151d,#130e13)}.service-icon{width:37px;height:37px;border-radius:11px;background:#b51f3d24;border:1px solid #d9436038;display:grid;place-items:center;color:#f27a91;margin-bottom:15px}.service strong{font-size:14px;display:block;margin-bottom:6px}.service span{font-size:12px;color:var(--muted);line-height:1.6}.footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:#91858c;font-size:11px;letter-spacing:.06em}.drawer-backdrop{position:fixed;inset:0;background:#0008;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer{position:fixed;z-index:41;left:0;top:0;bottom:0;width:min(50vw,360px);min-width:270px;padding:26px 20px;background:#171017eF;backdrop-filter:blur(22px);border-right:1px solid #d9436040;transform:translateX(-105%);transition:transform .28s ease;box-shadow:var(--shadow)}body.menu-open .drawer-backdrop{opacity:1;visibility:visible}body.menu-open .drawer{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.drawer nav{display:grid;gap:8px}.drawer nav a{padding:13px 14px;border:1px solid transparent;border-radius:11px;color:#ddd1d7;font-size:13px}.drawer nav a:hover{background:#b51f3d20;border-color:#d9436038;color:white}.drawer-note{position:absolute;bottom:25px;color:#93858d;font-size:11px;line-height:1.7}.profile-menu{position:absolute;right:clamp(18px,4vw,58px);top:66px;width:220px;padding:8px;background:#1a1219;border:1px solid #ffffff22;border-radius:14px;box-shadow:var(--shadow);display:none;z-index:30}.profile-menu.open{display:block}.profile-menu button{width:100%;text-align:left;background:transparent;border:0;color:#eee;padding:11px;border-radius:9px;font-size:12px}.profile-menu button:hover{background:#ffffff10}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#21151d;border:1px solid #d9436055;border-radius:12px;padding:12px 16px;color:#f5e9ee;font-size:12px;z-index:60;transition:.2s;max-width:calc(100% - 30px)}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:55;padding:20px}.modal-backdrop.open{display:grid}.modal{width:min(420px,100%);background:#1a1219;border:1px solid #ffffff24;border-radius:18px;padding:25px;box-shadow:var(--shadow)}.modal h3{margin:0 0 10px}.modal p{color:#b9abb2;font-size:13px;line-height:1.7}.modal .btn{margin-top:8px;width:100%}.muted{color:var(--muted)}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding-top:30px}.hero{min-height:300px}.section-head{margin-top:34px}}@media(max-width:500px){.topbar{height:66px;padding:0 14px}.brand{font-size:13px}.right-tools{gap:8px}.lang-btn{padding:8px 9px}.main{width:calc(100% - 28px);padding-bottom:45px}.hero{padding:28px 22px;border-radius:19px}.hero h1{font-size:40px}.hero p{font-size:13px}.grid{grid-template-columns:1fr}.service{min-height:120px}.section-head{align-items:start;flex-direction:column;gap:6px}.drawer{width:min(82vw,360px)}}
 </style>
 </head>
 <body>
-<main id="site" aria-label="MONNT HUB"><div class="home-label">หน้าแรก</div></main>
-<div id="intro" aria-label="MONNT HUB cinematic intro">
- <div class="stage">
-  <div class="aura"></div><div class="outer-ring"></div><div class="inner-ring"></div>
-  <svg class="mechanism" viewBox="0 0 600 600" aria-hidden="true">
-   <defs>
-    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb0b9"/><stop offset=".2" stop-color="#e93450"/><stop offset=".58" stop-color="#99132e"/><stop offset="1" stop-color="#390817"/></linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd1d5"/><stop offset=".5" stop-color="#f04a62"/><stop offset="1" stop-color="#65091f"/></linearGradient>
-    <radialGradient id="bladeShade"><stop stop-color="#ff8a9a" stop-opacity=".12"/><stop offset="1" stop-color="#16050b" stop-opacity=".5"/></radialGradient>
-   </defs>
-   <g id="rotor"></g>
-   <circle cx="300" cy="300" r="230" fill="none" stroke="#ff657c" stroke-opacity=".9" stroke-width="3"/>
-   <circle cx="300" cy="300" r="220" fill="none" stroke="#ffb0b9" stroke-opacity=".28" stroke-width="1"/>
-   <circle cx="300" cy="300" r="74" fill="#10070c" stroke="#ff5268" stroke-width="3" stroke-opacity=".9"/>
-   <circle cx="300" cy="300" r="61" fill="none" stroke="#ff9aa5" stroke-opacity=".42" stroke-width="2"/>
-  </svg>
-  <div class="core"><span class="core-light"></span></div>
-  <div class="scan"></div>
-  <div class="phoenix" id="phoenix" aria-label="Phoenix emblem">
-   <svg viewBox="0 0 360 220" role="img" aria-label="Stylized phoenix">
-    <defs><linearGradient id="birdColor" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#36caff"/><stop offset=".5" stop-color="#879cff"/><stop offset="1" stop-color="#c15cff"/></linearGradient></defs>
-    <g fill="url(#birdColor)" stroke="#d7f3ff" stroke-opacity=".48" stroke-width="2">
-     <path class="wing left" d="M174 93 C137 62 93 69 9 15 C35 78 78 102 133 96 L171 119Z"/>
-     <path class="wing right" d="M186 93 C223 62 267 69 351 15 C325 78 282 102 227 96 L189 119Z"/>
-     <path d="M176 94 C151 61 164 25 180 5 C197 27 209 61 184 94Z"/>
-     <path d="M169 112 C130 100 98 108 48 88 C78 128 123 139 169 132Z"/>
-     <path d="M191 112 C230 100 262 108 312 88 C282 128 237 139 191 132Z"/>
-     <path d="M174 121 C145 148 148 178 119 211 C165 188 177 160 180 137Z"/>
-     <path d="M186 121 C215 148 212 178 241 211 C195 188 183 160 180 137Z"/>
-    </g>
-   </svg>
-  </div>
-  <div class="flame" id="flame"></div><div class="zoom" id="zoom"></div>
+<div class="shell">
+<header class="topbar">
+ <div class="left-tools">
+  <button class="icon-btn" id="menuToggle" aria-label="เปิดเมนู"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="./">MONNT<small>COMMUNITY PLATFORM</small></a>
  </div>
- <button class="skip" id="skip" type="button">ข้ามอนิเมชั่น ›</button>
+ <div class="right-tools">
+  <button class="lang-btn" id="langToggle">EN</button>
+  <button class="icon-btn" id="notificationButton" aria-label="การแจ้งเตือน"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i class="notify-dot"></i></button>
+  <button class="avatar-btn" id="avatarButton" aria-label="บัญชีผู้ใช้" style="display:none"><span>?</span></button>
+ </div>
+</header>
+<div class="profile-menu" id="profileMenu"><button id="profileLabel" disabled>บัญชี Discord</button><button id="memberPortal">Member Portal</button><button id="signOutButton">ออกจากระบบ</button></div>
+<main class="main">
+ <section class="hero">
+  <div class="hero-content">
+   <div class="eyebrow" data-i18n="eyebrow">MONNT DIGITAL ECOSYSTEM</div>
+   <h1 data-i18n="heroTitle">One Hub.<br><span>All Services.</span></h1>
+   <p data-i18n="heroDesc">ยินดีต้อนรับสู่ MONNT HUB ศูนย์รวมบริการ ข่าวสาร และพื้นที่ต่าง ๆ ของชุมชน MONNT ในที่เดียว</p>
+   <div class="actions" id="guestActions">
+    <button class="btn btn-primary" id="joinButton" data-i18n="join"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>เข้าร่วม MONNT</button>
+    <button class="btn btn-secondary" id="loginButton"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.27 5.33A18.2 18.2 0 0 0 14.73 4l-.2.4a16.7 16.7 0 0 1 4.1 1.98 15.1 15.1 0 0 0-13.26 0A16.7 16.7 0 0 1 9.47 4l-.2-.4a18.2 18.2 0 0 0-4.54 1.33C1.86 9.55 1.08 14.1 1.47 18.58a18.3 18.3 0 0 0 5.57 2.8l1.2-1.95c-.66-.25-1.3-.57-1.9-.94l.46-.36c3.66 1.7 7.63 1.7 11.25 0l.47.36c-.6.37-1.24.69-1.9.94l1.2 1.95a18.3 18.3 0 0 0 5.57-2.8c.46-5.2-.78-9.7-4.12-13.25ZM8.9 15.7c-1.08 0-1.96-.99-1.96-2.2s.86-2.2 1.96-2.2 1.98.99 1.96 2.2c0 1.21-.86 2.2-1.96 2.2Zm6.2 0c-1.08 0-1.96-.99-1.96-2.2s.86-2.2 1.96-2.2 1.98.99 1.96 2.2c0 1.21-.86 2.2-1.96 2.2Z"/></svg><span data-i18n="login">เข้าสู่ระบบด้วย Discord</span></button>
+   </div>
+   <div class="welcome-user" id="welcomeUser"><img id="welcomeAvatar" alt=""><div><strong id="welcomeName"></strong><small data-i18n="signedIn">เข้าสู่ระบบด้วย Discord แล้ว</small></div></div>
+  </div>
+ </section>
+ <div class="section-head"><div><h2 data-i18n="servicesTitle">สำรวจ MONNT HUB</h2><p data-i18n="servicesDesc">เข้าถึงบริการและข้อมูลสำคัญของชุมชน</p></div></div>
+ <section class="grid">
+  <a class="service" href="#about"><div class="service-icon">◈</div><strong data-i18n="aboutTitle">เกี่ยวกับ MONNT</strong><span data-i18n="aboutDesc">รู้จักชุมชนและบริการของเรา</span></a>
+  <a class="service" href="#news"><div class="service-icon">▤</div><strong data-i18n="newsTitle">ข่าวสารและประกาศ</strong><span data-i18n="newsDesc">ติดตามข่าวสารล่าสุดจาก MONNT</span></a>
+  <a class="service" href="#rules"><div class="service-icon">◎</div><strong data-i18n="rulesTitle">กฎของชุมชน</strong><span data-i18n="rulesDesc">อ่านแนวทางการใช้งานและกฎต่าง ๆ</span></a>
+  <a class="service" href="#appeals"><div class="service-icon">↗</div><strong data-i18n="appealsTitle">ยื่นอุทธรณ์</strong><span data-i18n="appealsDesc">ช่องทางส่งคำร้องและอุทธรณ์</span></a>
+  <a class="service" href="#support"><div class="service-icon">⌘</div><strong data-i18n="supportTitle">ศูนย์ช่วยเหลือ</strong><span data-i18n="supportDesc">แจ้งปัญหาและขอรับความช่วยเหลือ</span></a>
+  <a class="service" href="#portal" id="portalCard"><div class="service-icon">▣</div><strong data-i18n="portalTitle">Member Portal</strong><span data-i18n="portalDesc">พื้นที่ส่วนตัวสำหรับสมาชิก MONNT</span></a>
+ </section>
+</main>
+<footer class="footer">© MONNT ™</footer>
 </div>
-<script>
-(()=>{
- const intro=document.getElementById('intro'),site=document.getElementById('site');
- const rotor=document.getElementById('rotor'),bird=document.getElementById('phoenix');
- const flame=document.getElementById('flame'),zoom=document.getElementById('zoom');
- const ns='http://www.w3.org/2000/svg',petals=[];
- // Eight equal curved shutter leaves form one continuous circular iris.
- for(let i=0;i<8;i++){
-   const g=document.createElementNS(ns,'g');g.setAttribute('class','petal');
-   g.setAttribute('transform',`rotate(${i*45} 300 300)`);
-   const p=document.createElementNS(ns,'path');
-   p.setAttribute('d','M300 300 L210.9 127.7 A228 228 0 0 1 389.1 127.7 Z');
-   p.setAttribute('fill','url(#metal)');p.setAttribute('stroke','url(#edge)');p.setAttribute('stroke-width','3');
-   p.setAttribute('stroke-linejoin','round');g.appendChild(p);
-   const detail=document.createElementNS(ns,'path');
-   detail.setAttribute('d','M300 280 L226 137 A207 207 0 0 1 374 137');
-   detail.setAttribute('fill','none');detail.setAttribute('stroke','#ffd0d566');detail.setAttribute('stroke-width','2');
-   g.appendChild(detail);
-   const rivet=document.createElementNS(ns,'circle');rivet.setAttribute('cx','300');rivet.setAttribute('cy','139');rivet.setAttribute('r','4');rivet.setAttribute('fill','#ffd0d5');g.appendChild(rivet);
-   rotor.appendChild(g);petals.push(g);
- }
- let finished=false;
- const later=(fn,ms)=>window.setTimeout(fn,ms);
- function finish(){if(finished)return;finished=true;site.classList.add('show');intro.classList.add('done');document.body.style.overflow='auto';later(()=>intro.remove(),950)}
- document.getElementById('skip').addEventListener('click',finish);
- // The leaves slide outward along their own radial axes, preserving eight-fold symmetry.
- later(()=>{petals.forEach((p,i)=>{p.setAttribute('transform',`rotate(${i*45} 300 300) translate(0 -158)`);p.style.opacity='.16'});},7550);
- later(()=>{bird.classList.add('fly');flame.classList.add('burst');},7200);
- later(()=>{zoom.classList.add('reveal');},8750);
- later(finish,10500);
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)later(finish,100);
-})();
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-label="เมนูหลัก">
+ <div class="drawer-head"><strong class="brand">MONNT<small>MENU</small></strong><button class="icon-btn" id="drawerClose" aria-label="ปิดเมนู">×</button></div>
+ <nav><a href="./" data-i18n="navHome">หน้าแรก</a><a href="#about" data-i18n="aboutTitle">เกี่ยวกับ MONNT</a><a href="#news" data-i18n="newsTitle">ข่าวสารและประกาศ</a><a href="#rules" data-i18n="rulesTitle">กฎของชุมชน</a><a href="#appeals" data-i18n="appealsTitle">ยื่นอุทธรณ์</a><a href="#support" data-i18n="supportTitle">ศูนย์ช่วยเหลือ</a><a href="#portal">Member Portal</a></nav>
+ <div class="drawer-note">MONNT HUB<br>One Hub. All Services.</div>
+</aside>
+<div class="modal-backdrop" id="modal"><div class="modal"><h3 id="modalTitle">MONNT</h3><p id="modalText"></p><button class="btn btn-secondary" id="modalClose">ปิด</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL='https://twuuqgzrncdbjznqmuwy.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_u1MGbjQ5cXesnTpFn1AS-A_x0bzTK03';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let currentLang='th',currentUser=null;
+const translations={
+ th:{eyebrow:'MONNT DIGITAL ECOSYSTEM',heroTitle:'One Hub.<br><span>All Services.</span>',heroDesc:'ยินดีต้อนรับสู่ MONNT HUB ศูนย์รวมบริการ ข่าวสาร และพื้นที่ต่าง ๆ ของชุมชน MONNT ในที่เดียว',join:'เข้าร่วม MONNT',login:'เข้าสู่ระบบด้วย Discord',signedIn:'เข้าสู่ระบบด้วย Discord แล้ว',servicesTitle:'สำรวจ MONNT HUB',servicesDesc:'เข้าถึงบริการและข้อมูลสำคัญของชุมชน',aboutTitle:'เกี่ยวกับ MONNT',aboutDesc:'รู้จักชุมชนและบริการของเรา',newsTitle:'ข่าวสารและประกาศ',newsDesc:'ติดตามข่าวสารล่าสุดจาก MONNT',rulesTitle:'กฎของชุมชน',rulesDesc:'อ่านแนวทางการใช้งานและกฎต่าง ๆ',appealsTitle:'ยื่นอุทธรณ์',appealsDesc:'ช่องทางส่งคำร้องและอุทธรณ์',supportTitle:'ศูนย์ช่วยเหลือ',supportDesc:'แจ้งปัญหาและขอรับความช่วยเหลือ',portalTitle:'Member Portal',portalDesc:'พื้นที่ส่วนตัวสำหรับสมาชิก MONNT',navHome:'หน้าแรก',signOut:'ออกจากระบบ',loginError:'เริ่มเข้าสู่ระบบไม่สำเร็จ กรุณาลองใหม่',joinInfo:'ลิงก์เชิญเซิร์ฟเวอร์ยังไม่ได้ตั้งค่า กรุณาติดต่อทีม MONNT เพื่อขอลิงก์เข้าร่วม',noticeInfo:'ระบบแจ้งเตือนจะเปิดใช้งานเมื่อเชื่อมต่อฐานข้อมูลส่วนนี้แล้ว',portalInfo:'Member Portal จะเปิดให้ใช้งานหลังจากตั้งค่าการตรวจสอบสมาชิกและสิทธิ์เรียบร้อยแล้ว'},
+ en:{eyebrow:'MONNT DIGITAL ECOSYSTEM',heroTitle:'One Hub.<br><span>All Services.</span>',heroDesc:'Welcome to MONNT HUB — the central place for MONNT community services, updates, and member spaces.',join:'Join MONNT',login:'Continue with Discord',signedIn:'Signed in with Discord',servicesTitle:'Explore MONNT HUB',servicesDesc:'Access community services and essential information',aboutTitle:'About MONNT',aboutDesc:'Learn about our community and services',newsTitle:'News & Announcements',newsDesc:'Stay up to date with MONNT',rulesTitle:'Community Rules',rulesDesc:'Read our guidelines and community rules',appealsTitle:'Appeals',appealsDesc:'Submit an appeal or request',supportTitle:'Help Center',supportDesc:'Report an issue or get assistance',portalTitle:'Member Portal',portalDesc:'Your personal space in MONNT',navHome:'Home',signOut:'Sign out',loginError:'Could not start sign-in. Please try again.',joinInfo:'The server invitation link has not been configured yet. Contact the MONNT team for an invitation.',noticeInfo:'Notifications will be enabled when this section is connected to the database.',portalInfo:'Member Portal will be available after membership and permission checks are configured.'}
+};
+function t(key){return translations[currentLang][key]||key}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3200)}
+function showModal(title,message){$('modalTitle').textContent=title;$('modalText').textContent=message;$('modal').classList.add('open')}
+function setLang(lang){currentLang=lang;document.documentElement.lang=lang;$('langToggle').textContent=lang==='th'?'EN':'TH';document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;const value=t(key);if(key==='heroTitle')el.innerHTML=value;else el.textContent=value});$('signOutButton').textContent=t('signOut')}
+function renderUser(user){
+ currentUser=user;
+ const guest=$('guestActions'),avatar=$('avatarButton'),welcome=$('welcomeUser');
+ if(!user){guest.style.display='flex';avatar.style.display='none';welcome.style.display='none';$('profileMenu').classList.remove('open');return}
+ guest.style.display='none';avatar.style.display='grid';welcome.style.display='flex';
+ const meta=user.user_metadata||{};
+ const name=meta.full_name||meta.name||meta.custom_claims?.global_name||meta.user_name||'MONNT Member';
+ const avatarUrl=meta.avatar_url||meta.picture||'';
+ $('welcomeName').textContent=name;$('profileLabel').textContent=name;
+ if(avatarUrl){$('avatarButton').innerHTML='<img alt="" src="'+avatarUrl.replace(/"/g,'')+'">';$('welcomeAvatar').src=avatarUrl}else{$('avatarButton').textContent=(name[0]||'M').toUpperCase();$('welcomeAvatar').src=''}
+}
+async function refreshSession(){const {data,error}=await supabase.auth.getSession();if(error){console.error(error);return}renderUser(data.session?.user||null)}
+$('loginButton').addEventListener('click',async()=>{
+ $('loginButton').disabled=true;
+ const {error}=await supabase.auth.signInWithOAuth({provider:'discord',options:{redirectTo:window.location.href,scopes:'identify email'}});
+ if(error){console.error(error);toast(t('loginError'));$('loginButton').disabled=false}
+});
+$('signOutButton').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){toast(error.message);return}renderUser(null);toast(currentLang==='th'?'ออกจากระบบแล้ว':'Signed out');});
+supabase.auth.onAuthStateChange((_event,session)=>{renderUser(session?.user||null)});
+$('joinButton').addEventListener('click',()=>showModal(currentLang==='th'?'เข้าร่วม MONNT':'Join MONNT',t('joinInfo')));
+$('notificationButton').addEventListener('click',()=>toast(t('noticeInfo')));
+$('memberPortal').addEventListener('click',()=>showModal('Member Portal',t('portalInfo')));
+$('portalCard').addEventListener('click',e=>{e.preventDefault();showModal('Member Portal',t('portalInfo'))});
+$('avatarButton').addEventListener('click',()=> $('profileMenu').classList.toggle('open'));
+document.addEventListener('click',e=>{if(!$('profileMenu').contains(e.target)&&!$('avatarButton').contains(e.target))$('profileMenu').classList.remove('open')});
+$('langToggle').addEventListener('click',()=>setLang(currentLang==='th'?'en':'th'));
+$('menuToggle').addEventListener('click',()=>document.body.classList.add('menu-open'));
+$('drawerClose').addEventListener('click',()=>document.body.classList.remove('menu-open'));
+$('drawerBackdrop').addEventListener('click',()=>document.body.classList.remove('menu-open'));
+$('drawer').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
+$('modalClose').addEventListener('click',()=>$('modal').classList.remove('open'));
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
+setLang('th');refreshSession();
 </script>
-</body></html>
+</body>
+</html>
