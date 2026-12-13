@@ -82,7 +82,7 @@ function renderUser(user){
  const name=meta.full_name||meta.name||meta.custom_claims?.global_name||meta.user_name||'MONNT Member';
  const avatarUrl=meta.avatar_url||meta.picture||'';
  $('welcomeName').textContent=name;$('profileLabel').textContent=name;
- if(avatarUrl){$('avatarButton').innerHTML='<img alt="" src="'+avatarUrl.replace(/"/g,'')+'">';$('welcomeAvatar').src=avatarUrl}else{$('avatarButton').textContent=(name[0]||'M').toUpperCase();$('welcomeAvatar').src=''}
+ if(avatarUrl){const image=document.createElement('img');image.alt='';image.src=avatarUrl;$('avatarButton').replaceChildren(image);$('welcomeAvatar').src=avatarUrl}else{$('avatarButton').textContent=(name[0]||'M').toUpperCase();$('welcomeAvatar').src=''}
 }
 async function refreshSession(){const {data,error}=await supabase.auth.getSession();if(error){console.error(error);return}renderUser(data.session?.user||null)}
 $('loginButton').addEventListener('click',async()=>{
