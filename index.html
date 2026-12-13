@@ -20,9 +20,9 @@ body{overflow:hidden}
 .outer-ring:after{inset:-12px;border-color:#e21c3b45}
 .inner-ring{position:absolute;inset:24%;border:1px solid #ff52685c;border-radius:50%;box-shadow:0 0 28px #e21c3b35,inset 0 0 25px #e21c3b20;opacity:0;animation:fadeIn .8s 1s forwards}
 .mechanism{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px #e21c3b60)}
-#rotor{transform-origin:300px 300px;animation:accelerateSpin 5s 1.15s cubic-bezier(.08,.55,.25,1) forwards,reverseSpin 1.35s 6.15s cubic-bezier(.2,.8,.25,1) forwards}
-.petal{transform-box:view-box;transform-origin:300px 300px;transition:transform 1.65s cubic-bezier(.16,.82,.18,1),opacity 1.3s ease}
-.petal.open{transform:translateY(-74px) rotate(var(--angle));opacity:.12}
+#rotor{transform-origin:300px 300px;animation:spinSequence 6.35s 1.05s cubic-bezier(.08,.55,.25,1) forwards}
+.petal{transition:transform 1.7s cubic-bezier(.16,.82,.18,1);transform-box:fill-box;transform-origin:300px 300px}
+
 .core{position:absolute;inset:35%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#39111d,#10080d 72%);border:1px solid #fa536c85;box-shadow:0 0 35px #ed234c66,inset 0 0 24px #ed234c35;opacity:0;animation:fadeIn 1s 1.25s forwards}
 .core:before,.core:after{content:"";position:absolute;border:1px solid #ff52684d;border-radius:50%;inset:9%}
 .core:after{inset:-8%;border-color:#ff52682b}
@@ -41,8 +41,7 @@ body{overflow:hidden}
 .skip{position:fixed;z-index:10;right:22px;bottom:20px;border:1px solid #ffffff38;background:#100d12d9;color:#fff;padding:10px 16px;border-radius:999px;font:600 12px inherit;letter-spacing:.06em;cursor:pointer;backdrop-filter:blur(9px)}
 .skip:hover{border-color:#ff5268;background:#291019}
 @keyframes ringIn{to{opacity:1;transform:scale(1)}}@keyframes fadeIn{to{opacity:1}}@keyframes auraPulse{to{opacity:.65;transform:scale(1.08)}}
-@keyframes accelerateSpin{0%{transform:rotate(0)}12%{transform:rotate(4deg)}28%{transform:rotate(22deg)}48%{transform:rotate(115deg)}70%{transform:rotate(520deg)}88%{transform:rotate(1120deg)}100%{transform:rotate(1800deg)}}
-@keyframes reverseSpin{from{transform:rotate(1800deg)}to{transform:rotate(1735deg)}}
+@keyframes spinSequence{0%{transform:rotate(0)}5%{transform:rotate(2deg)}18%{transform:rotate(28deg)}38%{transform:rotate(190deg)}58%{transform:rotate(820deg)}78%{transform:rotate(1800deg)}100%{transform:rotate(1735deg)}}
 @keyframes perch{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes phoenixFlight{0%{opacity:1;left:50%;top:8%;transform:translate(-50%,-50%) scale(1)}30%{left:68%;top:2%;transform:translate(-50%,-50%) scale(1.08)}68%{left:104%;top:-5%;transform:translate(-50%,-50%) scale(.82)}100%{left:128%;top:-20%;transform:translate(-50%,-50%) scale(.28);opacity:0}}
 @keyframes flapLeft{50%{transform:rotate(-25deg) scaleY(.76)}}@keyframes flapRight{50%{transform:rotate(25deg) scaleY(.76)}}
@@ -59,46 +58,15 @@ body{overflow:hidden}
   <div class="aura"></div><div class="outer-ring"></div><div class="inner-ring"></div>
   <svg class="mechanism" viewBox="0 0 600 600" aria-hidden="true">
    <defs>
-    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7180"/><stop offset=".22" stop-color="#e72a49"/><stop offset=".62" stop-color="#8e102b"/><stop offset="1" stop-color="#3b0816"/></linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9aa5"/><stop offset=".5" stop-color="#e92b4c"/><stop offset="1" stop-color="#65091f"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb0b9"/><stop offset=".2" stop-color="#e93450"/><stop offset=".58" stop-color="#99132e"/><stop offset="1" stop-color="#390817"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd1d5"/><stop offset=".5" stop-color="#f04a62"/><stop offset="1" stop-color="#65091f"/></linearGradient>
+    <radialGradient id="bladeShade"><stop stop-color="#ff8a9a" stop-opacity=".12"/><stop offset="1" stop-color="#16050b" stop-opacity=".5"/></radialGradient>
    </defs>
-   <g id="rotor">
-    <g class="petal" data-angle="0" style="--angle:0deg" transform="rotate(0 300 300)">
-      <path d="M300 300 L257 91 Q300 62 343 91 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="3"/>
-      <path d="M300 286 L270 111 Q300 91 330 111 Z" fill="none" stroke="#ff9aa566" stroke-width="2"/>
-      <circle cx="300" cy="105" r="4" fill="#ffb1b8"/>
-    </g><g class="petal" data-angle="45" style="--angle:45deg" transform="rotate(45 300 300)">
-      <path d="M300 300 L257 91 Q300 62 343 91 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="3"/>
-      <path d="M300 286 L270 111 Q300 91 330 111 Z" fill="none" stroke="#ff9aa566" stroke-width="2"/>
-      <circle cx="300" cy="105" r="4" fill="#ffb1b8"/>
-    </g><g class="petal" data-angle="90" style="--angle:90deg" transform="rotate(90 300 300)">
-      <path d="M300 300 L257 91 Q300 62 343 91 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="3"/>
-      <path d="M300 286 L270 111 Q300 91 330 111 Z" fill="none" stroke="#ff9aa566" stroke-width="2"/>
-      <circle cx="300" cy="105" r="4" fill="#ffb1b8"/>
-    </g><g class="petal" data-angle="135" style="--angle:135deg" transform="rotate(135 300 300)">
-      <path d="M300 300 L257 91 Q300 62 343 91 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="3"/>
-      <path d="M300 286 L270 111 Q300 91 330 111 Z" fill="none" stroke="#ff9aa566" stroke-width="2"/>
-      <circle cx="300" cy="105" r="4" fill="#ffb1b8"/>
-    </g><g class="petal" data-angle="180" style="--angle:180deg" transform="rotate(180 300 300)">
-      <path d="M300 300 L257 91 Q300 62 343 91 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="3"/>
-      <path d="M300 286 L270 111 Q300 91 330 111 Z" fill="none" stroke="#ff9aa566" stroke-width="2"/>
-      <circle cx="300" cy="105" r="4" fill="#ffb1b8"/>
-    </g><g class="petal" data-angle="225" style="--angle:225deg" transform="rotate(225 300 300)">
-      <path d="M300 300 L257 91 Q300 62 343 91 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="3"/>
-      <path d="M300 286 L270 111 Q300 91 330 111 Z" fill="none" stroke="#ff9aa566" stroke-width="2"/>
-      <circle cx="300" cy="105" r="4" fill="#ffb1b8"/>
-    </g><g class="petal" data-angle="270" style="--angle:270deg" transform="rotate(270 300 300)">
-      <path d="M300 300 L257 91 Q300 62 343 91 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="3"/>
-      <path d="M300 286 L270 111 Q300 91 330 111 Z" fill="none" stroke="#ff9aa566" stroke-width="2"/>
-      <circle cx="300" cy="105" r="4" fill="#ffb1b8"/>
-    </g><g class="petal" data-angle="315" style="--angle:315deg" transform="rotate(315 300 300)">
-      <path d="M300 300 L257 91 Q300 62 343 91 Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="3"/>
-      <path d="M300 286 L270 111 Q300 91 330 111 Z" fill="none" stroke="#ff9aa566" stroke-width="2"/>
-      <circle cx="300" cy="105" r="4" fill="#ffb1b8"/>
-    </g>
-   </g>
-   <circle cx="300" cy="300" r="91" fill="none" stroke="#f04460" stroke-opacity=".75" stroke-width="2"/>
-   <circle cx="300" cy="300" r="78" fill="none" stroke="#ff8796" stroke-opacity=".35" stroke-width="1"/>
+   <g id="rotor"></g>
+   <circle cx="300" cy="300" r="230" fill="none" stroke="#ff657c" stroke-opacity=".9" stroke-width="3"/>
+   <circle cx="300" cy="300" r="220" fill="none" stroke="#ffb0b9" stroke-opacity=".28" stroke-width="1"/>
+   <circle cx="300" cy="300" r="74" fill="#10070c" stroke="#ff5268" stroke-width="3" stroke-opacity=".9"/>
+   <circle cx="300" cy="300" r="61" fill="none" stroke="#ff9aa5" stroke-opacity=".42" stroke-width="2"/>
   </svg>
   <div class="core"><span class="core-light"></span></div>
   <div class="scan"></div>
@@ -122,16 +90,34 @@ body{overflow:hidden}
 </div>
 <script>
 (()=>{
- const intro=document.getElementById('intro'),site=document.getElementById('site'),rotor=document.getElementById('rotor');
- const petals=[...document.querySelectorAll('.petal')],bird=document.getElementById('phoenix'),flame=document.getElementById('flame'),zoom=document.getElementById('zoom');
- let finished=false;const later=(fn,ms)=>window.setTimeout(fn,ms);
+ const intro=document.getElementById('intro'),site=document.getElementById('site');
+ const rotor=document.getElementById('rotor'),bird=document.getElementById('phoenix');
+ const flame=document.getElementById('flame'),zoom=document.getElementById('zoom');
+ const ns='http://www.w3.org/2000/svg',petals=[];
+ // Eight equal curved shutter leaves form one continuous circular iris.
+ for(let i=0;i<8;i++){
+   const g=document.createElementNS(ns,'g');g.setAttribute('class','petal');
+   g.setAttribute('transform',`rotate(${i*45} 300 300)`);
+   const p=document.createElementNS(ns,'path');
+   p.setAttribute('d','M300 300 L210.9 127.7 A228 228 0 0 1 389.1 127.7 Z');
+   p.setAttribute('fill','url(#metal)');p.setAttribute('stroke','url(#edge)');p.setAttribute('stroke-width','3');
+   p.setAttribute('stroke-linejoin','round');g.appendChild(p);
+   const detail=document.createElementNS(ns,'path');
+   detail.setAttribute('d','M300 280 L226 137 A207 207 0 0 1 374 137');
+   detail.setAttribute('fill','none');detail.setAttribute('stroke','#ffd0d566');detail.setAttribute('stroke-width','2');
+   g.appendChild(detail);
+   const rivet=document.createElementNS(ns,'circle');rivet.setAttribute('cx','300');rivet.setAttribute('cy','139');rivet.setAttribute('r','4');rivet.setAttribute('fill','#ffd0d5');g.appendChild(rivet);
+   rotor.appendChild(g);petals.push(g);
+ }
+ let finished=false;
+ const later=(fn,ms)=>window.setTimeout(fn,ms);
  function finish(){if(finished)return;finished=true;site.classList.add('show');intro.classList.add('done');document.body.style.overflow='auto';later(()=>intro.remove(),950)}
  document.getElementById('skip').addEventListener('click',finish);
- // Five-second acceleration, a short reverse, then eight evenly spaced iris leaves slide outward.
- later(()=>{petals.forEach(p=>p.classList.add('open'));},6600);
- later(()=>{bird.classList.add('fly');flame.classList.add('burst');},6900);
- later(()=>{zoom.classList.add('reveal');},8150);
- later(finish,9900);
+ // The leaves slide outward along their own radial axes, preserving eight-fold symmetry.
+ later(()=>{petals.forEach((p,i)=>{p.setAttribute('transform',`rotate(${i*45} 300 300) translate(0 -158)`);p.style.opacity='.16'});},7550);
+ later(()=>{bird.classList.add('fly');flame.classList.add('burst');},7200);
+ later(()=>{zoom.classList.add('reveal');},8750);
+ later(finish,10500);
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)later(finish,100);
 })();
 </script>
