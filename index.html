@@ -128,7 +128,6 @@ body{overflow:hidden}
  function finish(){if(finished)return;finished=true;site.classList.add('show');intro.classList.add('done');document.body.style.overflow='auto';later(()=>intro.remove(),950)}
  document.getElementById('skip').addEventListener('click',finish);
  // Five-second acceleration, a short reverse, then eight evenly spaced iris leaves slide outward.
- later(()=>{rotor.style.animation='none';rotor.style.transform='rotate(1735deg)';},6500);
  later(()=>{petals.forEach(p=>p.classList.add('open'));},6600);
  later(()=>{bird.classList.add('fly');flame.classList.add('burst');},6900);
  later(()=>{zoom.classList.add('reveal');},8150);
