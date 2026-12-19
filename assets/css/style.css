@@ -972,3 +972,16 @@ body.menu-open .drawer {
   }
 }
 
+/* MONNT HERO POSITION TEST */
+.hero {
+  display: flex !important;
+  align-items: flex-start !important;
+}
+
+.hero-content {
+  position: relative !important;
+  top: 0 !important;
+  margin-top: 0 !important;
+  transform: none !important;
+}
+
