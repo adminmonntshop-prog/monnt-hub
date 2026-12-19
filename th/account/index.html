@@ -58,8 +58,6 @@
       animation: glowMove 7s ease-in-out infinite alternate;
     }
 
-    /* LOGIN / REGISTER SWITCH */
-
     .auth-switch {
       position: relative;
       display: grid;
@@ -102,8 +100,6 @@
       transform: translateX(100%);
     }
 
-    /* SLIDING FORMS */
-
     .auth-slider {
       display: flex;
       align-items: flex-start;
@@ -123,8 +119,6 @@
     .auth-slider.register-mode .auth-panel {
       transform: translateX(-100%);
     }
-
-    /* FORM ELEMENTS */
 
     .account-form label {
       color: var(--muted);
@@ -155,7 +149,7 @@
       border-radius: 9px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+      transition: transform .25s ease, box-shadow .25s ease;
     }
 
     .account-submit {
@@ -170,11 +164,12 @@
       transform: translateY(-2px);
     }
 
-    .account-submit:hover {
-      box-shadow: 0 0 25px #b51f3d66;
+    .account-submit:disabled,
+    .oauth-button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
     }
-
-    /* DIVIDER */
 
     .account-divider {
       display: flex;
@@ -192,8 +187,6 @@
       height: 1px;
       background: var(--line);
     }
-
-    /* SOCIAL LOGIN */
 
     .oauth-buttons {
       display: grid;
@@ -219,7 +212,83 @@
       box-shadow: 0 0 18px #ffffff18;
     }
 
-    /* BACK LINK */
+    .account-message {
+      display: none;
+      position: relative;
+      z-index: 1;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .account-message.show {
+      display: block;
+    }
+
+    .account-message.error {
+      color: #ff9aaa;
+      border-color: #b51f3d66;
+      background: #b51f3d15;
+    }
+
+    .account-message.success {
+      color: #a7e8c0;
+      border-color: #4baf7655;
+      background: #4baf7615;
+    }
+
+    .account-profile {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 68px;
+      height: 68px;
+      margin: 5px auto 15px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      margin-bottom: 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-email {
+      color: var(--muted);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-provider {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 12px;
+    }
+
+    .logout-button {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 24px;
+      border: 1px solid #b51f3d88;
+      border-radius: 9px;
+      background: transparent;
+      color: #ff9aaa;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .account-back {
       display: block;
@@ -233,8 +302,6 @@
     .account-back:hover {
       color: var(--white);
     }
-
-    /* ANIMATIONS */
 
     @keyframes pageEnter {
       from { opacity: 0; }
@@ -268,8 +335,6 @@
       to { transform: translate(-50px,35px); }
     }
 
-    /* MOBILE */
-
     @media (max-width: 500px) {
       .account-page {
         margin: 40px auto;
@@ -283,8 +348,6 @@
         font-size: 26px;
       }
     }
-
-    /* REDUCED MOTION */
 
     @media (prefers-reduced-motion: reduce) {
       .account-page,
@@ -309,7 +372,6 @@
 
 <div class="shell">
 
-  <!-- HEADER -->
   <header class="topbar">
     <div class="left-tools">
       <a class="brand" href="/th/">
@@ -321,13 +383,10 @@
     </div>
 
     <div class="right-tools">
-      <a class="account-btn" href="/en/account/">
-        EN
-      </a>
+      <a class="account-btn" href="/en/account/">EN</a>
     </div>
   </header>
 
-  <!-- MAIN -->
   <main class="account-page">
 
     <div class="account-heading">
@@ -337,122 +396,148 @@
 
     <section class="account-card">
 
-      <!-- SWITCH -->
-      <div class="auth-switch" id="authSwitch">
-
-        <button
-          class="auth-switch-btn active"
-          id="loginTab"
-          type="button"
-          aria-pressed="true">
-          เข้าสู่ระบบ
-        </button>
-
-        <button
-          class="auth-switch-btn"
-          id="registerTab"
-          type="button"
-          aria-pressed="false">
-          สมัครสมาชิก
-        </button>
-
-        <span class="auth-switch-indicator"></span>
+      <div
+        id="accountMessage"
+        class="account-message"
+        role="status"
+        aria-live="polite">
       </div>
 
-      <!-- SLIDING FORMS -->
-      <div class="auth-slider" id="authSlider">
+      <div id="authArea">
 
-        <!-- LOGIN -->
-        <form class="account-form auth-panel" id="loginForm">
+        <div class="auth-switch" id="authSwitch">
 
-          <label>
-            อีเมล
-            <input
-              type="email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              required>
-          </label>
-
-          <label>
-            รหัสผ่าน
-            <input
-              type="password"
-              name="password"
-              placeholder="รหัสผ่านของคุณ"
-              autocomplete="current-password"
-              required>
-          </label>
-
-          <button class="account-submit" type="submit">
+          <button
+            class="auth-switch-btn active"
+            id="loginTab"
+            type="button"
+            aria-pressed="true">
             เข้าสู่ระบบ
           </button>
 
-        </form>
-
-        <!-- REGISTER -->
-        <form class="account-form auth-panel" id="registerForm">
-
-          <label>
-            ชื่อที่แสดง
-            <input
-              type="text"
-              name="displayName"
-              placeholder="ชื่อของคุณ"
-              autocomplete="nickname"
-              required>
-          </label>
-
-          <label>
-            อีเมล
-            <input
-              type="email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              required>
-          </label>
-
-          <label>
-            รหัสผ่าน
-            <input
-              type="password"
-              name="password"
-              placeholder="สร้างรหัสผ่าน"
-              minlength="8"
-              autocomplete="new-password"
-              required>
-          </label>
-
-          <button class="account-submit" type="submit">
+          <button
+            class="auth-switch-btn"
+            id="registerTab"
+            type="button"
+            aria-pressed="false">
             สมัครสมาชิก
           </button>
 
-        </form>
+          <span class="auth-switch-indicator"></span>
+        </div>
+
+        <div class="auth-slider" id="authSlider">
+
+          <form class="account-form auth-panel" id="loginForm">
+
+            <label>
+              อีเมล
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required>
+            </label>
+
+            <label>
+              รหัสผ่าน
+              <input
+                type="password"
+                name="password"
+                placeholder="รหัสผ่านของคุณ"
+                autocomplete="current-password"
+                required>
+            </label>
+
+            <button class="account-submit" type="submit">
+              เข้าสู่ระบบ
+            </button>
+
+          </form>
+
+          <form class="account-form auth-panel" id="registerForm">
+
+            <label>
+              ชื่อที่แสดง
+              <input
+                type="text"
+                name="displayName"
+                placeholder="ชื่อของคุณ"
+                autocomplete="nickname"
+                maxlength="40"
+                required>
+            </label>
+
+            <label>
+              อีเมล
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required>
+            </label>
+
+            <label>
+              รหัสผ่าน
+              <input
+                type="password"
+                name="password"
+                placeholder="สร้างรหัสผ่าน"
+                minlength="8"
+                autocomplete="new-password"
+                required>
+            </label>
+
+            <button class="account-submit" type="submit">
+              สมัครสมาชิก
+            </button>
+
+          </form>
+
+        </div>
+
+        <div class="account-divider" id="accountDivider">
+          หรือดำเนินการต่อด้วย
+        </div>
+
+        <div class="oauth-buttons" id="oauthButtons">
+
+          <button
+            class="oauth-button"
+            type="button"
+            id="googleLogin">
+            <strong style="color:#4285F4">G</strong>
+            Continue with Google
+          </button>
+
+          <button
+            class="oauth-button discord"
+            type="button"
+            id="discordLogin">
+            Continue with Discord
+          </button>
+
+        </div>
 
       </div>
 
-      <!-- SOCIAL LOGIN -->
-      <div class="account-divider">
-        หรือดำเนินการต่อด้วย
-      </div>
+      <div class="account-profile" id="accountProfile" hidden>
 
-      <div class="oauth-buttons">
+        <div class="profile-avatar" id="profileAvatar">M</div>
 
-        <button
-          class="oauth-button"
-          type="button"
-          id="googleLogin">
-          <strong style="color:#4285F4">G</strong>
-          Continue with Google
-        </button>
+        <h2 class="profile-name" id="profileName">MONNT Member</h2>
+
+        <p class="profile-email" id="profileEmail"></p>
+
+        <p class="profile-provider" id="profileProvider"></p>
 
         <button
-          class="oauth-button discord"
-          type="button"
-          id="discordLogin">
-          Continue with Discord
+          class="logout-button"
+          id="logoutButton"
+          type="button">
+          ออกจากระบบ
         </button>
 
       </div>
@@ -467,7 +552,28 @@
 
 </div>
 
+<!-- Supabase JavaScript SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+(() => {
+  "use strict";
+
+  // MONNT OFFICIAL — Supabase project
+  const SUPABASE_URL =
+    "https://twuuqgzrncdbjznqmuwy.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_u1MGbjQ5cXesnTpFn1AS-A_x0bzTK03";
+
+  const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  const redirectUrl =
+    window.location.origin + window.location.pathname;
+
   const loginTab = document.getElementById("loginTab");
   const registerTab = document.getElementById("registerTab");
 
@@ -476,6 +582,43 @@
 
   const authSwitch = document.getElementById("authSwitch");
   const authSlider = document.getElementById("authSlider");
+
+  const authArea = document.getElementById("authArea");
+  const accountProfile = document.getElementById("accountProfile");
+
+  const accountMessage = document.getElementById("accountMessage");
+
+  const accountDivider = document.getElementById("accountDivider");
+  const oauthButtons = document.getElementById("oauthButtons");
+
+  const googleLogin = document.getElementById("googleLogin");
+  const discordLogin = document.getElementById("discordLogin");
+  const logoutButton = document.getElementById("logoutButton");
+
+  let busy = false;
+
+  function showMessage(message, type = "success") {
+    accountMessage.textContent = message;
+    accountMessage.className =
+      "account-message show " + type;
+  }
+
+  function clearMessage() {
+    accountMessage.textContent = "";
+    accountMessage.className = "account-message";
+  }
+
+  function setBusy(value) {
+    busy = value;
+
+    document
+      .querySelectorAll(
+        "#authArea button, #authArea input, #logoutButton"
+      )
+      .forEach(element => {
+        element.disabled = value;
+      });
+  }
 
   function setFormEnabled(form, enabled) {
     form.querySelectorAll("input, button").forEach(element => {
@@ -493,7 +636,7 @@
     authSwitch.classList.remove("register-mode");
     authSlider.classList.remove("register-mode");
 
-    setFormEnabled(loginForm, true);
+    setFormEnabled(loginForm, !busy);
     setFormEnabled(registerForm, false);
   }
 
@@ -508,33 +651,249 @@
     authSlider.classList.add("register-mode");
 
     setFormEnabled(loginForm, false);
-    setFormEnabled(registerForm, true);
+    setFormEnabled(registerForm, !busy);
   }
 
-  loginTab.addEventListener("click", showLogin);
-  registerTab.addEventListener("click", showRegister);
+  loginTab.addEventListener("click", () => {
+    if (!busy) {
+      clearMessage();
+      showLogin();
+    }
+  });
 
-  // เริ่มต้นด้วยหน้าเข้าสู่ระบบ
+  registerTab.addEventListener("click", () => {
+    if (!busy) {
+      clearMessage();
+      showRegister();
+    }
+  });
+
+  function renderUser(user) {
+    if (!user) {
+      authArea.hidden = false;
+      accountProfile.hidden = true;
+      showLogin();
+      return;
+    }
+
+    authArea.hidden = true;
+    accountProfile.hidden = false;
+
+    const metadata = user.user_metadata || {};
+
+    const displayName =
+      metadata.display_name ||
+      metadata.full_name ||
+      metadata.name ||
+      user.email?.split("@")[0] ||
+      "MONNT Member";
+
+    const provider =
+      user.app_metadata?.provider || "email";
+
+    document.getElementById("profileName").textContent =
+      displayName;
+
+    document.getElementById("profileEmail").textContent =
+      user.email || "ไม่พบอีเมล";
+
+    document.getElementById("profileAvatar").textContent =
+      displayName.trim().charAt(0).toUpperCase() || "M";
+
+    const providerNames = {
+      email: "เข้าสู่ระบบด้วย Email",
+      google: "เข้าสู่ระบบด้วย Google",
+      discord: "เข้าสู่ระบบด้วย Discord"
+    };
+
+    document.getElementById("profileProvider").textContent =
+      providerNames[provider] || "เข้าสู่ระบบผ่าน " + provider;
+
+    accountDivider.hidden = true;
+    oauthButtons.hidden = true;
+  }
+
+  loginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (busy) return;
+
+    clearMessage();
+
+    const formData = new FormData(loginForm);
+    const email = String(formData.get("email")).trim();
+    const password = String(formData.get("password"));
+
+    setBusy(true);
+
+    try {
+      const { data, error } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (error) throw error;
+
+      renderUser(data.user);
+      showMessage("เข้าสู่ระบบสำเร็จ ยินดีต้อนรับกลับครับ");
+      loginForm.reset();
+
+    } catch (error) {
+      showMessage(
+        error.message || "ไม่สามารถเข้าสู่ระบบได้",
+        "error"
+      );
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  registerForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (busy) return;
+
+    clearMessage();
+
+    const formData = new FormData(registerForm);
+
+    const displayName =
+      String(formData.get("displayName")).trim();
+
+    const email =
+      String(formData.get("email")).trim();
+
+    const password =
+      String(formData.get("password"));
+
+    if (!displayName) {
+      showMessage("กรุณากรอกชื่อที่แสดง", "error");
+      return;
+    }
+
+    setBusy(true);
+
+    try {
+      const { data, error } =
+        await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              display_name: displayName
+            },
+            emailRedirectTo: redirectUrl
+          }
+        });
+
+      if (error) throw error;
+
+      registerForm.reset();
+
+      if (data.session && data.user) {
+        renderUser(data.user);
+        showMessage("สมัครสมาชิกสำเร็จแล้ว");
+      } else {
+        showMessage(
+          "สมัครสมาชิกเรียบร้อยแล้ว กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชี ก่อนเข้าสู่ระบบ"
+        );
+        showLogin();
+      }
+
+    } catch (error) {
+      showMessage(
+        error.message || "ไม่สามารถสมัครสมาชิกได้",
+        "error"
+      );
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  async function signInWithProvider(provider) {
+    if (busy) return;
+
+    clearMessage();
+    setBusy(true);
+
+    try {
+      const { error } =
+        await supabase.auth.signInWithOAuth({
+          provider,
+          options: {
+            redirectTo: redirectUrl
+          }
+        });
+
+      if (error) throw error;
+
+    } catch (error) {
+      showMessage(
+        error.message || "ไม่สามารถเข้าสู่ระบบผ่านผู้ให้บริการนี้ได้",
+        "error"
+      );
+      setBusy(false);
+    }
+  }
+
+  googleLogin.addEventListener("click", () => {
+    signInWithProvider("google");
+  });
+
+  discordLogin.addEventListener("click", () => {
+    signInWithProvider("discord");
+  });
+
+  logoutButton.addEventListener("click", async () => {
+    if (busy) return;
+
+    setBusy(true);
+    clearMessage();
+
+    try {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) throw error;
+
+      renderUser(null);
+      showMessage("ออกจากระบบเรียบร้อยแล้ว");
+
+    } catch (error) {
+      showMessage(
+        error.message || "ไม่สามารถออกจากระบบได้",
+        "error"
+      );
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  // Restore existing session and monitor auth changes.
+  supabase.auth.onAuthStateChange((event, session) => {
+    renderUser(session?.user || null);
+
+    if (event === "SIGNED_IN") {
+      showMessage("เข้าสู่ระบบสำเร็จ");
+    }
+  });
+
+  // Initial UI
   showLogin();
 
-  // ยังไม่ได้เชื่อมต่อ Supabase Auth
-  loginForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-    alert("ระบบเข้าสู่ระบบยังไม่ได้เชื่อมต่อ กรุณารอการตั้งค่าระบบ");
+  supabase.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      showMessage(
+        "ไม่สามารถตรวจสอบสถานะบัญชีได้ กรุณาลองใหม่",
+        "error"
+      );
+      return;
+    }
+
+    renderUser(data.session?.user || null);
   });
 
-  registerForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-    alert("ระบบสมัครสมาชิกยังไม่ได้เชื่อมต่อ กรุณารอการตั้งค่าระบบ");
-  });
-
-  document.getElementById("googleLogin").addEventListener("click", function() {
-    alert("Google Login ยังไม่ได้เชื่อมต่อ");
-  });
-
-  document.getElementById("discordLogin").addEventListener("click", function() {
-    alert("Discord Login ยังไม่ได้เชื่อมต่อ");
-  });
+})();
 </script>
 
 </body>
