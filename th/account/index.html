@@ -152,6 +152,125 @@
     [hidden] {
       display: none !important;
     }
+
+    
+/* MONNT ACCOUNT ANIMATIONS */
+
+.account-page {
+  animation: pageEnter .75s ease both;
+}
+
+.account-heading {
+  animation: fadeUp .8s ease both;
+}
+
+.account-card {
+  position: relative;
+  overflow: hidden;
+  animation: cardEnter .9s cubic-bezier(.2,.8,.2,1) both;
+  box-shadow: 0 15px 60px #0008;
+}
+
+.account-card::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: -150px;
+  right: -100px;
+  border-radius: 50%;
+  background: #b51f3d;
+  filter: blur(90px);
+  opacity: .22;
+  pointer-events: none;
+  animation: glowMove 7s ease-in-out infinite alternate;
+}
+
+.account-tab,
+.account-submit,
+.oauth-button {
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background .25s ease;
+}
+
+.account-tab:hover,
+.account-submit:hover,
+.oauth-button:hover {
+  transform: translateY(-2px);
+}
+
+.account-submit:hover {
+  box-shadow: 0 0 25px #b51f3d66;
+}
+
+.oauth-button:hover {
+  box-shadow: 0 0 18px #ffffff18;
+}
+
+.account-form:not([hidden]) {
+  animation: fadeUp .35s ease both;
+}
+
+.account-form input {
+  transition: border-color .25s ease,
+              box-shadow .25s ease;
+}
+
+.account-form input:focus {
+  border-color: var(--red2);
+  box-shadow: 0 0 14px #b51f3d35;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glowMove {
+  from { transform: translate(0,0); }
+  to { transform: translate(-50px,35px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-page,
+  .account-heading,
+  .account-card,
+  .account-card::before,
+  .account-form:not([hidden]) {
+    animation: none !important;
+  }
+
+  .account-tab,
+  .account-submit,
+  .oauth-button {
+    transition: none !important;
+  }
+}
+
   </style>
 </head>
 
