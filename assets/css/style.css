@@ -274,17 +274,14 @@ a:focus-visible {
 
 .hero {
   min-height: 300px;
+  height: auto;
+  padding: 32px;
+  display: block;
+  position: relative;
+  overflow: hidden;
 
   border: 1px solid #c83a5945;
   border-radius: var(--radius-lg);
-
-  padding: clamp(28px, 6vw, 64px);
-
-  display: flex;
-  align-items: center;
-
-  position: relative;
-  overflow: hidden;
 
   background:
     linear-gradient(
@@ -297,50 +294,14 @@ a:focus-visible {
   box-shadow: var(--shadow);
 }
 
-
-/* HERO DECORATION */
-
-.hero::before {
-  content: "";
-
-  position: absolute;
-
-  width: 440px;
-  height: 440px;
-
-  border: 1px solid #e33a5929;
-  border-radius: 50%;
-
-  right: -90px;
-  top: -170px;
-
-  box-shadow:
-    0 0 0 24px #e33a5908,
-    0 0 0 50px #e33a5906;
-}
-
-.hero::after {
-  content: "";
-
-  position: absolute;
-
-  width: 270px;
-  height: 270px;
-
-  border: 1px solid #e33a592c;
-  border-radius: 50%;
-
-  right: 0;
-  top: -90px;
-}
-
 .hero-content {
   max-width: 670px;
-
   position: relative;
+  top: 0;
+  margin: 0;
+  transform: none;
   z-index: 1;
 }
-
 
 /* ========================================
    TYPOGRAPHY
