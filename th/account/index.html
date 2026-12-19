@@ -13,11 +13,13 @@
     .account-page {
       width: min(100% - 32px, 440px);
       margin: 70px auto;
+      animation: pageEnter .75s ease both;
     }
 
     .account-heading {
       text-align: center;
       margin-bottom: 28px;
+      animation: fadeUp .8s ease both;
     }
 
     .account-heading h1 {
@@ -31,41 +33,98 @@
     }
 
     .account-card {
+      position: relative;
+      overflow: hidden;
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 25px;
+      box-shadow: 0 15px 60px #0008;
+      animation: cardEnter .9s cubic-bezier(.2,.8,.2,1) both;
     }
 
-    .account-tabs {
+    .account-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      top: -150px;
+      right: -100px;
+      border-radius: 50%;
+      background: #b51f3d;
+      filter: blur(90px);
+      opacity: .22;
+      pointer-events: none;
+      animation: glowMove 7s ease-in-out infinite alternate;
+    }
+
+    /* LOGIN / REGISTER SWITCH */
+
+    .auth-switch {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
       padding: 5px;
+      margin-bottom: 24px;
       background: var(--panel2);
       border-radius: 10px;
-      margin-bottom: 24px;
     }
 
-    .account-tab {
+    .auth-switch-btn {
+      position: relative;
+      z-index: 2;
+      padding: 12px 8px;
       border: 0;
-      border-radius: 8px;
-      padding: 12px;
-      color: var(--muted);
       background: transparent;
+      color: var(--muted);
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      transition: color .3s ease;
     }
 
-    .account-tab.active {
+    .auth-switch-btn.active {
+      color: #fff;
+    }
+
+    .auth-switch-indicator {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: calc(50% - 5px);
+      height: calc(100% - 10px);
+      border-radius: 8px;
       background: var(--red);
-      color: white;
+      transition: transform .45s cubic-bezier(.2,.8,.2,1);
     }
 
-    .account-form {
+    .auth-switch.register-mode .auth-switch-indicator {
+      transform: translateX(100%);
+    }
+
+    /* SLIDING FORMS */
+
+    .auth-slider {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .auth-panel {
+      flex: 0 0 100%;
+      min-width: 100%;
       display: grid;
       gap: 14px;
+      animation: none !important;
+      transition: transform .5s cubic-bezier(.2,.8,.2,1);
     }
+
+    .auth-slider.register-mode .auth-panel {
+      transform: translateX(-100%);
+    }
+
+    /* FORM ELEMENTS */
 
     .account-form label {
       color: var(--muted);
@@ -81,10 +140,12 @@
       background: var(--panel2);
       color: var(--white);
       outline: none;
+      transition: border-color .25s ease, box-shadow .25s ease;
     }
 
     .account-form input:focus {
       border-color: var(--red2);
+      box-shadow: 0 0 14px #b51f3d35;
     }
 
     .account-submit,
@@ -94,6 +155,7 @@
       border-radius: 9px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
     }
 
     .account-submit {
@@ -102,6 +164,17 @@
       color: white;
       margin-top: 5px;
     }
+
+    .account-submit:hover,
+    .oauth-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .account-submit:hover {
+      box-shadow: 0 0 25px #b51f3d66;
+    }
+
+    /* DIVIDER */
 
     .account-divider {
       display: flex;
@@ -119,6 +192,8 @@
       height: 1px;
       background: var(--line);
     }
+
+    /* SOCIAL LOGIN */
 
     .oauth-buttons {
       display: grid;
@@ -140,6 +215,12 @@
       border-color: #5865f2;
     }
 
+    .oauth-button:hover {
+      box-shadow: 0 0 18px #ffffff18;
+    }
+
+    /* BACK LINK */
+
     .account-back {
       display: block;
       text-align: center;
@@ -149,189 +230,78 @@
       text-decoration: none;
     }
 
-    [hidden] {
-      display: none !important;
+    .account-back:hover {
+      color: var(--white);
     }
 
-    
-/* MONNT ACCOUNT ANIMATIONS */
+    /* ANIMATIONS */
 
-.account-page {
-  animation: pageEnter .75s ease both;
-}
+    @keyframes pageEnter {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
 
-.account-heading {
-  animation: fadeUp .8s ease both;
-}
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-.account-card {
-  position: relative;
-  overflow: hidden;
-  animation: cardEnter .9s cubic-bezier(.2,.8,.2,1) both;
-  box-shadow: 0 15px 60px #0008;
-}
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
 
-.account-card::before {
-  content: "";
-  position: absolute;
-  width: 260px;
-  height: 260px;
-  top: -150px;
-  right: -100px;
-  border-radius: 50%;
-  background: #b51f3d;
-  filter: blur(90px);
-  opacity: .22;
-  pointer-events: none;
-  animation: glowMove 7s ease-in-out infinite alternate;
-}
+    @keyframes glowMove {
+      from { transform: translate(0,0); }
+      to { transform: translate(-50px,35px); }
+    }
 
-.account-tab,
-.account-submit,
-.oauth-button {
-  transition:
-    transform .25s ease,
-    box-shadow .25s ease,
-    background .25s ease;
-}
+    /* MOBILE */
 
-.account-tab:hover,
-.account-submit:hover,
-.oauth-button:hover {
-  transform: translateY(-2px);
-}
+    @media (max-width: 500px) {
+      .account-page {
+        margin: 40px auto;
+      }
 
-.account-submit:hover {
-  box-shadow: 0 0 25px #b51f3d66;
-}
+      .account-card {
+        padding: 20px;
+      }
 
-.oauth-button:hover {
-  box-shadow: 0 0 18px #ffffff18;
-}
+      .account-heading h1 {
+        font-size: 26px;
+      }
+    }
 
-.account-form:not([hidden]) {
-  animation: fadeUp .35s ease both;
-}
+    /* REDUCED MOTION */
 
-.account-form input {
-  transition: border-color .25s ease,
-              box-shadow .25s ease;
-}
+    @media (prefers-reduced-motion: reduce) {
+      .account-page,
+      .account-heading,
+      .account-card,
+      .account-card::before {
+        animation: none !important;
+      }
 
-.account-form input:focus {
-  border-color: var(--red2);
-  box-shadow: 0 0 14px #b51f3d35;
-}
-
-@keyframes pageEnter {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes cardEnter {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes glowMove {
-  from { transform: translate(0,0); }
-  to { transform: translate(-50px,35px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .account-page,
-  .account-heading,
-  .account-card,
-  .account-card::before,
-  .account-form:not([hidden]) {
-    animation: none !important;
-  }
-
-  .account-tab,
-  .account-submit,
-  .oauth-button {
-    transition: none !important;
-  }
-}
-
-    
-.auth-switch {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 5px;
-  margin-bottom: 24px;
-  background: var(--panel2);
-  border-radius: 10px;
-}
-
-.auth-switch-btn {
-  position: relative;
-  z-index: 2;
-  padding: 12px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-weight: 700;
-  cursor: pointer;
-  transition: color .3s ease;
-}
-
-.auth-switch-btn.active {
-  color: #fff;
-}
-
-.auth-switch-indicator {
-  position: absolute;
-  top: 5px;
-  left: 5px;
-  width: calc(50% - 5px);
-  height: calc(100% - 10px);
-  border-radius: 8px;
-  background: var(--red);
-  transition: transform .45s cubic-bezier(.2,.8,.2,1);
-}
-
-.auth-switch.register-mode .auth-switch-indicator {
-  transform: translateX(100%);
-}
-
-.auth-slider {
-  display: flex;
-  align-items: flex-start;
-  width: 100%;
-  overflow: hidden;
-}
-
-.auth-panel {
-  flex: 0 0 100%;
-  min-width: 100%;
-  animation: none;
-  transition: transform .5s cubic-bezier(.2,.8,.2,1);
-}
-
-.auth-slider.register-mode .auth-panel {
-  transform: translateX(-100%);
-}
-
-
+      .auth-panel,
+      .auth-switch-indicator,
+      .auth-switch-btn,
+      .account-submit,
+      .oauth-button {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -339,6 +309,7 @@
 
 <div class="shell">
 
+  <!-- HEADER -->
   <header class="topbar">
     <div class="left-tools">
       <a class="brand" href="/th/">
@@ -356,6 +327,7 @@
     </div>
   </header>
 
+  <!-- MAIN -->
   <main class="account-page">
 
     <div class="account-heading">
@@ -365,79 +337,120 @@
 
     <section class="account-card">
 
-   
-<div class="auth-switch">
-  <button class="auth-switch-btn active" id="loginTab" type="button">
-    เข้าสู่ระบบ
-  </button>
-  <button class="auth-switch-btn" id="registerTab" type="button">
-    สมัครสมาชิก
-  </button>
-  <span class="auth-switch-indicator" id="authIndicator"></span>
-</div>
+      <!-- SWITCH -->
+      <div class="auth-switch" id="authSwitch">
 
-<div class="auth-slider" id="authSlider">
+        <button
+          class="auth-switch-btn active"
+          id="loginTab"
+          type="button"
+          aria-pressed="true">
+          เข้าสู่ระบบ
+        </button>
 
-  <!-- LOGIN -->
-  <form class="account-form auth-panel" id="loginForm">
-    <label>
-      อีเมล
-      <input type="email" name="email"
-        placeholder="you@example.com" required>
-    </label>
+        <button
+          class="auth-switch-btn"
+          id="registerTab"
+          type="button"
+          aria-pressed="false">
+          สมัครสมาชิก
+        </button>
 
-    <label>
-      รหัสผ่าน
-      <input type="password" name="password"
-        placeholder="รหัสผ่านของคุณ" required>
-    </label>
+        <span class="auth-switch-indicator"></span>
+      </div>
 
-    <button class="account-submit" type="submit">
-      เข้าสู่ระบบ
-    </button>
-  </form>
+      <!-- SLIDING FORMS -->
+      <div class="auth-slider" id="authSlider">
 
-  <!-- REGISTER -->
-  <form class="account-form auth-panel" id="registerForm">
-    <label>
-      ชื่อที่แสดง
-      <input type="text" name="displayName"
-        placeholder="ชื่อของคุณ" required>
-    </label>
+        <!-- LOGIN -->
+        <form class="account-form auth-panel" id="loginForm">
 
-    <label>
-      อีเมล
-      <input type="email" name="email"
-        placeholder="you@example.com" required>
-    </label>
+          <label>
+            อีเมล
+            <input
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required>
+          </label>
 
-    <label>
-      รหัสผ่าน
-      <input type="password" name="password"
-        placeholder="สร้างรหัสผ่าน" minlength="8" required>
-    </label>
+          <label>
+            รหัสผ่าน
+            <input
+              type="password"
+              name="password"
+              placeholder="รหัสผ่านของคุณ"
+              autocomplete="current-password"
+              required>
+          </label>
 
-    <button class="account-submit" type="submit">
-      สมัครสมาชิก
-    </button>
-  </form>
+          <button class="account-submit" type="submit">
+            เข้าสู่ระบบ
+          </button>
 
-</div>
+        </form>
 
+        <!-- REGISTER -->
+        <form class="account-form auth-panel" id="registerForm">
 
+          <label>
+            ชื่อที่แสดง
+            <input
+              type="text"
+              name="displayName"
+              placeholder="ชื่อของคุณ"
+              autocomplete="nickname"
+              required>
+          </label>
+
+          <label>
+            อีเมล
+            <input
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required>
+          </label>
+
+          <label>
+            รหัสผ่าน
+            <input
+              type="password"
+              name="password"
+              placeholder="สร้างรหัสผ่าน"
+              minlength="8"
+              autocomplete="new-password"
+              required>
+          </label>
+
+          <button class="account-submit" type="submit">
+            สมัครสมาชิก
+          </button>
+
+        </form>
+
+      </div>
+
+      <!-- SOCIAL LOGIN -->
       <div class="account-divider">
         หรือดำเนินการต่อด้วย
       </div>
 
       <div class="oauth-buttons">
 
-        <button class="oauth-button" type="button"
+        <button
+          class="oauth-button"
+          type="button"
           id="googleLogin">
           <strong style="color:#4285F4">G</strong>
           Continue with Google
         </button>
 
-        <button class="oauth-button discord" type="button"
+        <button
+          class="oauth-button discord"
+          type="button"
           id="discordLogin">
           Continue with Discord
         </button>
@@ -461,26 +474,67 @@
   const loginForm = document.getElementById("loginForm");
   const registerForm = document.getElementById("registerForm");
 
+  const authSwitch = document.getElementById("authSwitch");
+  const authSlider = document.getElementById("authSlider");
+
+  function setFormEnabled(form, enabled) {
+    form.querySelectorAll("input, button").forEach(element => {
+      element.disabled = !enabled;
+    });
+  }
+
   function showLogin() {
     loginTab.classList.add("active");
     registerTab.classList.remove("active");
 
-    loginForm.hidden = false;
-    registerForm.hidden = true;
+    loginTab.setAttribute("aria-pressed", "true");
+    registerTab.setAttribute("aria-pressed", "false");
+
+    authSwitch.classList.remove("register-mode");
+    authSlider.classList.remove("register-mode");
+
+    setFormEnabled(loginForm, true);
+    setFormEnabled(registerForm, false);
   }
 
   function showRegister() {
     registerTab.classList.add("active");
     loginTab.classList.remove("active");
 
-    registerForm.hidden = false;
-    loginForm.hidden = true;
+    registerTab.setAttribute("aria-pressed", "true");
+    loginTab.setAttribute("aria-pressed", "false");
+
+    authSwitch.classList.add("register-mode");
+    authSlider.classList.add("register-mode");
+
+    setFormEnabled(loginForm, false);
+    setFormEnabled(registerForm, true);
   }
 
   loginTab.addEventListener("click", showLogin);
   registerTab.addEventListener("click", showRegister);
 
-  // Authentication will be connected to Supabase in the next step.
+  // เริ่มต้นด้วยหน้าเข้าสู่ระบบ
+  showLogin();
+
+  // ยังไม่ได้เชื่อมต่อ Supabase Auth
+  loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("ระบบเข้าสู่ระบบยังไม่ได้เชื่อมต่อ กรุณารอการตั้งค่าระบบ");
+  });
+
+  registerForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("ระบบสมัครสมาชิกยังไม่ได้เชื่อมต่อ กรุณารอการตั้งค่าระบบ");
+  });
+
+  document.getElementById("googleLogin").addEventListener("click", function() {
+    alert("Google Login ยังไม่ได้เชื่อมต่อ");
+  });
+
+  document.getElementById("discordLogin").addEventListener("click", function() {
+    alert("Discord Login ยังไม่ได้เชื่อมต่อ");
+  });
 </script>
 
 </body>
