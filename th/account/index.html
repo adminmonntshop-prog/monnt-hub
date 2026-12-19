@@ -304,65 +304,65 @@
 
     <section class="account-card">
 
-      <div class="account-tabs">
-        <button class="account-tab active"
-          id="loginTab" type="button">
-          เข้าสู่ระบบ
-        </button>
+   
+<div class="auth-switch">
+  <button class="auth-switch-btn active" id="loginTab" type="button">
+    เข้าสู่ระบบ
+  </button>
+  <button class="auth-switch-btn" id="registerTab" type="button">
+    สมัครสมาชิก
+  </button>
+  <span class="auth-switch-indicator" id="authIndicator"></span>
+</div>
 
-        <button class="account-tab"
-          id="registerTab" type="button">
-          สมัครสมาชิก
-        </button>
-      </div>
+<div class="auth-slider" id="authSlider">
 
-      <!-- LOGIN -->
-      <form class="account-form" id="loginForm">
+  <!-- LOGIN -->
+  <form class="account-form auth-panel" id="loginForm">
+    <label>
+      อีเมล
+      <input type="email" name="email"
+        placeholder="you@example.com" required>
+    </label>
 
-        <label>
-          อีเมล
-          <input type="email" name="email"
-            placeholder="you@example.com" required>
-        </label>
+    <label>
+      รหัสผ่าน
+      <input type="password" name="password"
+        placeholder="รหัสผ่านของคุณ" required>
+    </label>
 
-        <label>
-          รหัสผ่าน
-          <input type="password" name="password"
-            placeholder="รหัสผ่านของคุณ" required>
-        </label>
+    <button class="account-submit" type="submit">
+      เข้าสู่ระบบ
+    </button>
+  </form>
 
-        <button class="account-submit" type="submit">
-          เข้าสู่ระบบ
-        </button>
+  <!-- REGISTER -->
+  <form class="account-form auth-panel" id="registerForm">
+    <label>
+      ชื่อที่แสดง
+      <input type="text" name="displayName"
+        placeholder="ชื่อของคุณ" required>
+    </label>
 
-      </form>
+    <label>
+      อีเมล
+      <input type="email" name="email"
+        placeholder="you@example.com" required>
+    </label>
 
-      <!-- REGISTER -->
-      <form class="account-form" id="registerForm" hidden>
+    <label>
+      รหัสผ่าน
+      <input type="password" name="password"
+        placeholder="สร้างรหัสผ่าน" minlength="8" required>
+    </label>
 
-        <label>
-          ชื่อที่แสดง
-          <input type="text" name="displayName"
-            placeholder="ชื่อของคุณ" required>
-        </label>
+    <button class="account-submit" type="submit">
+      สมัครสมาชิก
+    </button>
+  </form>
 
-        <label>
-          อีเมล
-          <input type="email" name="email"
-            placeholder="you@example.com" required>
-        </label>
+</div>
 
-        <label>
-          รหัสผ่าน
-          <input type="password" name="password"
-            placeholder="สร้างรหัสผ่าน" minlength="8" required>
-        </label>
-
-        <button class="account-submit" type="submit">
-          สมัครสมาชิก
-        </button>
-
-      </form>
 
       <div class="account-divider">
         หรือดำเนินการต่อด้วย
