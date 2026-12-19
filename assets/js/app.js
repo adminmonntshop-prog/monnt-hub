@@ -1,75 +1,79 @@
 /* ========================================
    MONNT OFFICIAL
-   Main Application Controller
+   Mobile Navigation Controller
 ======================================== */
 
 (() => {
   "use strict";
 
-  const body = document.body;
+  const menuToggle = document.getElementById("menuToggle");
+  const drawer = document.getElementById("drawer");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
+  const drawerClose = document.getElementById("drawerClose");
 
-  const menuToggle = document.querySelector(".menu-toggle");
-  const drawer = document.querySelector(".drawer");
-  const backdrop = document.querySelector(".drawer-backdrop");
-
-  if (!menuToggle || !drawer || !backdrop) {
+  if (!menuToggle || !drawer || !drawerBackdrop || !drawerClose) {
     return;
   }
 
-  const isMenuOpen = () =>
-    body.classList.contains("menu-open");
+  const body = document.body;
 
   function openMenu() {
     body.classList.add("menu-open");
 
     menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Close menu");
+    menuToggle.setAttribute("aria-label", "Close navigation menu");
 
     drawer.setAttribute("aria-hidden", "false");
-    backdrop.setAttribute("aria-hidden", "false");
+    drawerBackdrop.setAttribute("aria-hidden", "false");
+
+    drawerClose.focus();
   }
 
   function closeMenu() {
     body.classList.remove("menu-open");
 
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open menu");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
 
     drawer.setAttribute("aria-hidden", "true");
-    backdrop.setAttribute("aria-hidden", "true");
+    drawerBackdrop.setAttribute("aria-hidden", "true");
   }
 
   function toggleMenu() {
-    if (isMenuOpen()) {
+    const isOpen = body.classList.contains("menu-open");
+
+    if (isOpen) {
       closeMenu();
     } else {
       openMenu();
     }
   }
 
-  // Menu button
+  // Open menu
   menuToggle.addEventListener("click", toggleMenu);
 
-  // Backdrop
-  backdrop.addEventListener("click", closeMenu);
+  // Close button
+  drawerClose.addEventListener("click", () => {
+    closeMenu();
+    menuToggle.focus();
+  });
 
-  // Close when clicking a drawer link
+  // Close when clicking backdrop
+  drawerBackdrop.addEventListener("click", () => {
+    closeMenu();
+    menuToggle.focus();
+  });
+
+  // Close when clicking navigation links
   drawer.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
 
-  // Escape key
+  // Close with Escape key
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isMenuOpen()) {
+    if (event.key === "Escape" && body.classList.contains("menu-open")) {
       closeMenu();
       menuToggle.focus();
-    }
-  });
-
-  // Close menu when returning to desktop layout
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 768 && isMenuOpen()) {
-      closeMenu();
     }
   });
 
