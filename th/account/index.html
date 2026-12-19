@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10090d">
+
+  <title>บัญชีของฉัน — MONNT OFFICIAL</title>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <style>
+    .account-page {
+      width: min(100% - 32px, 440px);
+      margin: 70px auto;
+    }
+
+    .account-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .account-heading h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .account-heading p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .account-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 25px;
+    }
+
+    .account-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 5px;
+      background: var(--panel2);
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+
+    .account-tab {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px;
+      color: var(--muted);
+      background: transparent;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .account-tab.active {
+      background: var(--red);
+      color: white;
+    }
+
+    .account-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .account-form label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .account-form input {
+      width: 100%;
+      margin-top: 7px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel2);
+      color: var(--white);
+      outline: none;
+    }
+
+    .account-form input:focus {
+      border-color: var(--red2);
+    }
+
+    .account-submit,
+    .oauth-button {
+      width: 100%;
+      min-height: 45px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .account-submit {
+      border: 0;
+      background: var(--red);
+      color: white;
+      margin-top: 5px;
+    }
+
+    .account-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      margin: 22px 0;
+    }
+
+    .account-divider::before,
+    .account-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .oauth-buttons {
+      display: grid;
+      gap: 10px;
+    }
+
+    .oauth-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      color: var(--white);
+    }
+
+    .oauth-button.discord {
+      background: #5865f2;
+      border-color: #5865f2;
+    }
+
+    .account-back {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="shell">
+
+  <header class="topbar">
+    <div class="left-tools">
+      <a class="brand" href="/th/">
+        <span class="brand-text">
+          <strong class="brand-name">MONNT.</strong>
+          <small class="brand-subtitle">COMMUNITY PLATFORM</small>
+        </span>
+      </a>
+    </div>
+
+    <div class="right-tools">
+      <a class="account-btn" href="/en/account/">
+        EN
+      </a>
+    </div>
+  </header>
+
+  <main class="account-page">
+
+    <div class="account-heading">
+      <h1>บัญชี <span style="color:var(--red2)">MONNT.</span></h1>
+      <p>เข้าสู่ระบบหรือสมัครสมาชิกเพื่อใช้งาน MONNT</p>
+    </div>
+
+    <section class="account-card">
+
+      <div class="account-tabs">
+        <button class="account-tab active"
+          id="loginTab" type="button">
+          เข้าสู่ระบบ
+        </button>
+
+        <button class="account-tab"
+          id="registerTab" type="button">
+          สมัครสมาชิก
+        </button>
+      </div>
+
+      <!-- LOGIN -->
+      <form class="account-form" id="loginForm">
+
+        <label>
+          อีเมล
+          <input type="email" name="email"
+            placeholder="you@example.com" required>
+        </label>
+
+        <label>
+          รหัสผ่าน
+          <input type="password" name="password"
+            placeholder="รหัสผ่านของคุณ" required>
+        </label>
+
+        <button class="account-submit" type="submit">
+          เข้าสู่ระบบ
+        </button>
+
+      </form>
+
+      <!-- REGISTER -->
+      <form class="account-form" id="registerForm" hidden>
+
+        <label>
+          ชื่อที่แสดง
+          <input type="text" name="displayName"
+            placeholder="ชื่อของคุณ" required>
+        </label>
+
+        <label>
+          อีเมล
+          <input type="email" name="email"
+            placeholder="you@example.com" required>
+        </label>
+
+        <label>
+          รหัสผ่าน
+          <input type="password" name="password"
+            placeholder="สร้างรหัสผ่าน" minlength="8" required>
+        </label>
+
+        <button class="account-submit" type="submit">
+          สมัครสมาชิก
+        </button>
+
+      </form>
+
+      <div class="account-divider">
+        หรือดำเนินการต่อด้วย
+      </div>
+
+      <div class="oauth-buttons">
+
+        <button class="oauth-button" type="button"
+          id="googleLogin">
+          <strong style="color:#4285F4">G</strong>
+          Continue with Google
+        </button>
+
+        <button class="oauth-button discord" type="button"
+          id="discordLogin">
+          Continue with Discord
+        </button>
+
+      </div>
+
+    </section>
+
+    <a class="account-back" href="/th/">
+      ← กลับสู่หน้าหลัก
+    </a>
+
+  </main>
+
+</div>
+
+<script>
+  const loginTab = document.getElementById("loginTab");
+  const registerTab = document.getElementById("registerTab");
+
+  const loginForm = document.getElementById("loginForm");
+  const registerForm = document.getElementById("registerForm");
+
+  function showLogin() {
+    loginTab.classList.add("active");
+    registerTab.classList.remove("active");
+
+    loginForm.hidden = false;
+    registerForm.hidden = true;
+  }
+
+  function showRegister() {
+    registerTab.classList.add("active");
+    loginTab.classList.remove("active");
+
+    registerForm.hidden = false;
+    loginForm.hidden = true;
+  }
+
+  loginTab.addEventListener("click", showLogin);
+  registerTab.addEventListener("click", showRegister);
+
+  // Authentication will be connected to Supabase in the next step.
+</script>
+
+</body>
+</html>
