@@ -365,6 +365,54 @@
         transition: none !important;
       }
     }
+
+    .profile-avatar {
+  overflow: hidden;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-edit {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  text-align: left;
+}
+
+.profile-edit label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.profile-edit input {
+  width: 100%;
+  margin-top: 7px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel2);
+  color: var(--white);
+}
+
+.profile-save {
+  min-height: 42px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--red);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-save:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
   </style>
 </head>
 
@@ -525,23 +573,43 @@
 
       <div class="account-profile" id="accountProfile" hidden>
 
-        <div class="profile-avatar" id="profileAvatar">M</div>
+  <div class="profile-avatar" id="profileAvatar">M</div>
 
-        <h2 class="profile-name" id="profileName">MONNT Member</h2>
+  <h2 class="profile-name" id="profileName">MONNT Member</h2>
 
-        <p class="profile-email" id="profileEmail"></p>
+  <p class="profile-email" id="profileEmail"></p>
 
-        <p class="profile-provider" id="profileProvider"></p>
+  <p class="profile-provider" id="profileProvider"></p>
 
-        <button
-          class="logout-button"
-          id="logoutButton"
-          type="button">
-          ออกจากระบบ
-        </button>
+  <form class="profile-edit" id="profileEditForm">
+    <label>
+      ชื่อที่แสดง
+      <input
+        type="text"
+        id="editDisplayName"
+        maxlength="80"
+        minlength="1"
+        required
+        placeholder="ชื่อที่ต้องการแสดง">
+    </label>
 
-      </div>
+    <button
+      class="profile-save"
+      id="saveProfileButton"
+      type="submit">
+      บันทึกโปรไฟล์
+    </button>
+  </form>
 
+  <button
+    class="logout-button"
+    id="logoutButton"
+    type="button">
+    ออกจากระบบ
+  </button>
+
+</div>
+      
     </section>
 
     <a class="account-back" href="/th/">
