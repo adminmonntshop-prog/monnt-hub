@@ -114,9 +114,8 @@ a:focus-visible {
   margin: 0 auto;
   flex: 1;
 
-  padding: 54px 0 75px;
+  padding: 24px 0 75px;
 }
-
 
 /* ========================================
    HEADER
@@ -274,7 +273,7 @@ a:focus-visible {
 ======================================== */
 
 .hero {
-  min-height: 340px;
+  min-height: 300px;
 
   border: 1px solid #c83a5945;
   border-radius: var(--radius-lg);
@@ -761,12 +760,12 @@ body.menu-open .drawer {
 @media (max-width: 760px) {
 
   .main {
-    padding-top: 30px;
-  }
+  padding-top: 18px;
+}
 
-  .hero {
-    min-height: 310px;
-  }
+.hero {
+  min-height: 280px;
+}
 
   .services-section {
     margin-top: 38px;
@@ -824,7 +823,7 @@ body.menu-open .drawer {
   }
 
   .hero {
-    min-height: 310px;
+    min-height: 260px;
 
     padding: 28px 22px;
 
