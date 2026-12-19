@@ -884,3 +884,52 @@ body.menu-open .drawer {
   }
 
 }
+
+
+/* FOOTER BRAND LOGO */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+  color: var(--white);
+}
+
+.footer-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+
+.footer-brand-text strong {
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.footer-brand-text small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+
+@media (max-width: 500px) {
+  .footer-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .footer-brand-text strong {
+    font-size: 18px;
+  }
+}
+
