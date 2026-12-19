@@ -781,6 +781,20 @@ body.menu-open .drawer {
     padding: 0 14px;
   }
 
+   .topbar .brand-logo {
+  width: 40px;
+  height: 40px;
+}
+
+.topbar .brand-name {
+  font-size: 23px;
+}
+
+.topbar .brand-subtitle {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
   .brand {
     font-size: 13px;
   }
