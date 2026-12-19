@@ -157,7 +157,6 @@ a:focus-visible {
 
 .brand {
   display: block;
-
   font-weight: 850;
   letter-spacing: .17em;
   font-size: 15px;
@@ -165,16 +164,59 @@ a:focus-visible {
 
 .brand small {
   display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .25em;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* HEADER LOGO */
+
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: initial;
+  letter-spacing: normal;
+  text-decoration: none;
+}
+
+.topbar .brand-logo {
+  width: 48px;
+  height: 48px;
+
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.topbar .brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.topbar .brand-name {
+  color: var(--white);
+
+  font-size: 28px;
+  font-weight: 850;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.topbar .brand-subtitle {
+  display: block;
 
   color: var(--muted);
 
   font-size: 9px;
-  letter-spacing: .25em;
   font-weight: 600;
+  letter-spacing: 1.5px;
 
-  margin-top: 4px;
+  margin-top: 5px;
 }
-
 
 /* ========================================
    ICON BUTTON
