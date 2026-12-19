@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b080b">
+  <meta name="description" content="ทำความรู้จัก MONNT — One Hub. All Services.">
+  <title>เกี่ยวกับ MONNT — MONNT OFFICIAL</title>
+  <link rel="icon" href="/favicon.png?v=3">
+
+  <style>
+    :root {
+      --bg: #0b080b;
+      --panel: #151015;
+      --panel2: #1c141a;
+      --line: #ffffff17;
+      --red: #b51f3d;
+      --red2: #e33a59;
+      --muted: #a99da4;
+      --white: #f8f3f5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 0%, #481321 0%, transparent 48%),
+        var(--bg);
+      color: var(--white);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      height: 76px;
+      border-bottom: 1px solid var(--line);
+      background: #0b080bd9;
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--red2);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav a {
+      transition: .2s;
+    }
+
+    .nav a:hover,
+    .nav .active {
+      color: var(--white);
+    }
+
+    .back-link {
+      color: var(--white) !important;
+      border: 1px solid var(--line);
+      padding: 9px 16px;
+      border-radius: 9px;
+    }
+
+    .back-link:hover {
+      border-color: var(--red);
+      background: #b51f3d18;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 110px 0 85px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--red2);
+      background: #b51f3d18;
+      border: 1px solid #b51f3d55;
+      border-radius: 30px;
+      padding: 6px 15px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--red2);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 45px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 28px;
+    }
+
+    .section-heading small {
+      color: var(--red2);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 5vw, 38px);
+      margin-top: 7px;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 8px;
+      max-width: 650px;
+      font-size: 14px;
+    }
+
+    /* ABOUT CARD */
+
+    .about-card {
+      background: linear-gradient(135deg, #21131a, #120e12);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 38px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -90px;
+      top: -100px;
+      background: var(--red);
+      filter: blur(110px);
+      opacity: .22;
+    }
+
+    .about-card h3 {
+      font-size: 23px;
+      margin-bottom: 14px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 850px;
+    }
+
+    /* MISSION */
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .mission-card {
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      transition: .25s;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-4px);
+      border-color: #b51f3d88;
+      background: var(--panel2);
+    }
+
+    .mission-number {
+      color: var(--red2);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .mission-card h3 {
+      margin: 13px 0 8px;
+      font-size: 19px;
+    }
+
+    .mission-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* PHILOSOPHY */
+
+    .philosophy {
+      text-align: center;
+      padding: 65px 30px;
+      background:
+        linear-gradient(135deg, #38101d, #170d13 70%);
+      border: 1px solid #b51f3d55;
+      border-radius: 20px;
+    }
+
+    .philosophy small {
+      color: var(--red2);
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .philosophy h2 {
+      font-size: clamp(25px, 5vw, 43px);
+      margin: 18px 0;
+      letter-spacing: -1px;
+      line-height: 1.4;
+    }
+
+    .philosophy p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      margin-top: 100px;
+      padding: 55px 20px 28px;
+      border-top: 1px solid var(--line);
+      background: #090709;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 17px;
+      margin-bottom: 32px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .footer-row a {
+      color: var(--muted);
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .footer-row a:hover {
+      color: var(--red2);
+    }
+
+    .footer-brand {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+
+    .footer-brand span {
+      color: var(--red2);
+    }
+
+    .footer-tagline {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-top: 5px;
+    }
+
+    .copyright {
+      color: #756b71;
+      font-size: 11px;
+      margin-top: 28px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 650px) {
+      .nav {
+        gap: 13px;
+        font-size: 12px;
+      }
+
+      .back-link {
+        padding: 7px 10px;
+      }
+
+      .hero {
+        padding: 85px 0 65px;
+      }
+
+      .mission-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card {
+        padding: 25px;
+      }
+
+      .footer-row {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="/th/" class="logo">MONNT<span>.</span></a>
+
+      <nav class="nav">
+        <a href="/th/">หน้าหลัก</a>
+        <a href="/th/about/" class="active">เกี่ยวกับเรา</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZKKFX03n7ETwvnfX8-0QrZn3m4CMMIpB9g6arWXgN4WKLFA/viewform?usp=dialog">
+          ติดต่อเรา
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <div class="container">
+      <section class="hero">
+        <span class="eyebrow">ทำความรู้จักกับเรา</span>
+
+        <h1>
+          เกี่ยวกับ <span>MONNT.</span>
+        </h1>
+
+        <p>
+          MONNT คือโครงการที่มุ่งสร้างบริการ เครื่องมือ
+          และประสบการณ์ที่เป็นประโยชน์
+          โดยรวบรวมสิ่งต่าง ๆ ไว้ในที่เดียว
+          เพื่อให้ทุกคนสามารถเข้าถึงและใช้งานได้อย่างสะดวก
+        </p>
+      </section>
+    </div>
+
+    <!-- ABOUT MONNT -->
+
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <small>เราเป็นใคร</small>
+          <h2>MONNT คืออะไร?</h2>
+          <p>มากกว่าชื่อหนึ่งชื่อ แต่คือโครงการที่มีเป้าหมาย</p>
+        </div>
+
+        <div class="about-card">
+          <h3>One Hub. All Services.</h3>
+
+          <p>
+            MONNT คือโครงการที่มีเป้าหมายในการสร้าง
+            และรวบรวมบริการ เครื่องมือ รวมถึงสิ่งอำนวยความสะดวก
+            ในรูปแบบต่าง ๆ เข้าไว้ด้วยกัน
+            เราเชื่อว่าประสบการณ์ดิจิทัลที่มีประโยชน์
+            ควรเป็นสิ่งที่ทุกคนสามารถเข้าถึงได้
+            โดยไม่ต้องมีอุปสรรคที่ไม่จำเป็น
+            <br><br>
+            เป้าหมายของเราคือการพัฒนาแนวคิดใหม่ ๆ
+            ปรับปรุงบริการที่มีอยู่อย่างต่อเนื่อง
+            และสร้างพื้นที่ที่ทุกคนสามารถค้นพบ
+            และใช้งานสิ่งที่เป็นประโยชน์ได้อย่างง่ายดาย
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MISSION -->
+
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <small>เป้าหมายของเรา</small>
+          <h2>พันธกิจของเรา</h2>
+          <p>
+            หลักการที่เป็นแนวทางเบื้องหลังทุกสิ่งที่เราตั้งใจสร้าง
+          </p>
+        </div>
+
+        <div class="mission-grid">
+
+          <div class="mission-card">
+            <span class="mission-number">01 — การเข้าถึง</span>
+            <h3>เป็นประโยชน์สำหรับทุกคน</h3>
+            <p>
+              เรามุ่งหวังให้บริการของเราเข้าถึงได้ง่าย
+              และใช้งานสะดวกสำหรับทุกคน
+              โดยไม่จำกัดภูมิหลังของผู้ใช้งาน
+            </p>
+          </div>
+
+          <div class="mission-card">
+            <span class="mission-number">02 — การพัฒนา</span>
+            <h3>พัฒนาอย่างต่อเนื่อง</h3>
+            <p>
+              เราเชื่อว่าแนวคิดที่ดีสามารถพัฒนาให้ดียิ่งขึ้นได้เสมอ
+              MONNT จึงให้ความสำคัญกับการปรับปรุงอย่างต่อเนื่อง
+            </p>
+          </div>
+
+          <div class="mission-card">
+            <span class="mission-number">03 — เป้าหมาย</span>
+            <h3>สร้างขึ้นอย่างมีจุดมุ่งหมาย</h3>
+            <p>
+              ทุกโครงการควรมีเหตุผลในการเกิดขึ้น
+              และควรมอบสิ่งที่เป็นประโยชน์อย่างแท้จริง
+              ให้แก่ผู้ใช้งาน
+            </p>
+          </div>
+
+          <div class="mission-card">
+            <span class="mission-number">04 — ชุมชน</span>
+            <h3>สร้างขึ้นเพื่อแบ่งปัน</h3>
+            <p>
+              เราต้องการสร้างประสบการณ์ที่ทุกคนสามารถ
+              ได้รับประโยชน์และแบ่งปันสิ่งดี ๆ ร่วมกัน
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+
+    <section>
+      <div class="container">
+
+        <div class="philosophy">
+          <small>ปรัชญาของเรา</small>
+
+          <h2>
+            สร้างขึ้นอย่างมีจุดมุ่งหมาย<br>
+            <span style="color:var(--red2)">
+              แบ่งปันให้ทุกคน
+            </span>
+          </h2>
+
+          <p>
+            ปรัชญาที่เรียบง่าย ซึ่งสะท้อนถึงสิ่งที่ MONNT ยึดถือ
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="footer-links">
+
+      <div class="footer-row">
+        <a href="/th/">หน้าหลัก</a>
+        <a href="/th/about/">เกี่ยวกับ MONNT</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZKKFX03n7ETwvnfX8-0QrZn3m4CMMIpB9g6arWXgN4WKLFA/viewform?usp=dialog">
+          ติดต่อเรา
+        </a>
+      </div>
+
+      <div class="footer-row">
+        <a href="/th/privacy/">นโยบายความเป็นส่วนตัว</a>
+        <a href="/th/terms/">ข้อกำหนดการให้บริการ</a>
+      </div>
+
+      <div class="footer-row">
+        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer">
+          Discord
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-brand">MONNT<span>.</span></div>
+
+    <div class="footer-tagline">
+      ONE HUB. ALL SERVICES.
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> MONNT OFFICIAL. สงวนลิขสิทธิ์
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
