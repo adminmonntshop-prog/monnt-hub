@@ -7,6 +7,11 @@
 <meta name="description" content="MONNT OFFICIAL — One Hub. All Services.">
 <title>MONNT OFFICIAL — One Hub. All Services.</title>
   <link rel="icon" type="image/png" href="favicon.png?v=3">
+  <script
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async
+  defer
+></script>
 
 <style>
 :root{
@@ -568,6 +573,115 @@ body.menu-open .drawer{transform:translateX(0)}
 
   .drawer{width:min(82vw,360px)}
 }
+
+
+/* MONNT Security Verification */
+#mainSite {
+  display: none;
+}
+
+#mainSite.is-verified {
+  display: flex;
+}
+
+.verification-gate {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #55132655, transparent 55%),
+    #0b080b;
+}
+
+.verification-card {
+  width: min(440px, 100%);
+  padding: 34px 25px;
+  text-align: center;
+  border: 1px solid #b51f3d70;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1c1219, #100c11);
+  box-shadow: 0 24px 70px #0009;
+}
+
+.verification-brand {
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: .18em;
+}
+
+.verification-brand span {
+  display: block;
+  margin-top: 5px;
+  color: #a99da4;
+  font-size: 9px;
+  letter-spacing: .25em;
+}
+
+.verification-icon {
+  width: 55px;
+  height: 55px;
+  margin: 28px auto 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e33a5960;
+  border-radius: 16px;
+  background: #b51f3d20;
+  color: #ef637c;
+  font-size: 25px;
+}
+
+.verification-card h1 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 5vw, 27px);
+  letter-spacing: -.03em;
+}
+
+.verification-card p {
+  margin: 0 auto 25px;
+  color: #b9abb2;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.turnstile-wrap {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.verification-status {
+  min-height: 22px;
+  margin-top: 17px;
+  color: #ed6b83;
+  font-size: 12px;
+}
+
+.verification-footer {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff18;
+  color: #a99da4;
+  font-size: 11px;
+}
+
+.verification-footer span {
+  color: #ef637c;
+  margin-right: 6px;
+}
+
+@media(max-width:380px) {
+  .verification-card {
+    padding: 28px 15px;
+  }
+
+  .turnstile-wrap {
+    transform: scale(.92);
+    transform-origin: center;
+  }
+}
+
 </style>
 </head>
 
