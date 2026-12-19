@@ -624,10 +624,10 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
 (() => {
   "use strict";
 
-  // MONNT OFFICIAL — Supabase project
   const SUPABASE_URL =
     "https://twuuqgzrncdbjznqmuwy.supabase.co";
 
@@ -642,28 +642,30 @@
   const redirectUrl =
     window.location.origin + window.location.pathname;
 
-  const loginTab = document.getElementById("loginTab");
-  const registerTab = document.getElementById("registerTab");
+  const $ = id => document.getElementById(id);
 
-  const loginForm = document.getElementById("loginForm");
-  const registerForm = document.getElementById("registerForm");
-
-  const authSwitch = document.getElementById("authSwitch");
-  const authSlider = document.getElementById("authSlider");
-
-  const authArea = document.getElementById("authArea");
-  const accountProfile = document.getElementById("accountProfile");
-
-  const accountMessage = document.getElementById("accountMessage");
-
-  const accountDivider = document.getElementById("accountDivider");
-  const oauthButtons = document.getElementById("oauthButtons");
-
-  const googleLogin = document.getElementById("googleLogin");
-  const discordLogin = document.getElementById("discordLogin");
-  const logoutButton = document.getElementById("logoutButton");
+  const loginTab = $("loginTab");
+  const registerTab = $("registerTab");
+  const loginForm = $("loginForm");
+  const registerForm = $("registerForm");
+  const authSwitch = $("authSwitch");
+  const authSlider = $("authSlider");
+  const authArea = $("authArea");
+  const accountProfile = $("accountProfile");
+  const accountMessage = $("accountMessage");
+  const accountDivider = $("accountDivider");
+  const oauthButtons = $("oauthButtons");
+  const googleLogin = $("googleLogin");
+  const discordLogin = $("discordLogin");
+  const logoutButton = $("logoutButton");
+  const profileEditForm = $("profileEditForm");
+  const editDisplayName = $("editDisplayName");
+  const saveProfileButton = $("saveProfileButton");
 
   let busy = false;
+  let registerMode = false;
+  let currentUser = null;
+  let profileRequestId = 0;
 
   function showMessage(message, type = "success") {
     accountMessage.textContent = message;
@@ -679,13 +681,13 @@
   function setBusy(value) {
     busy = value;
 
-    document
-      .querySelectorAll(
-        "#authArea button, #authArea input, #logoutButton"
-      )
-      .forEach(element => {
-        element.disabled = value;
-      });
+    setFormEnabled(loginForm, !value && !registerMode);
+    setFormEnabled(registerForm, !value && registerMode);
+
+    googleLogin.disabled = value;
+    discordLogin.disabled = value;
+    logoutButton.disabled = value;
+    saveProfileButton.disabled = value;
   }
 
   function setFormEnabled(form, enabled) {
@@ -695,6 +697,8 @@
   }
 
   function showLogin() {
+    registerMode = false;
+
     loginTab.classList.add("active");
     registerTab.classList.remove("active");
 
@@ -709,6 +713,8 @@
   }
 
   function showRegister() {
+    registerMode = true;
+
     registerTab.classList.add("active");
     loginTab.classList.remove("active");
 
@@ -736,49 +742,168 @@
     }
   });
 
-  function renderUser(user) {
-    if (!user) {
-      authArea.hidden = false;
-      accountProfile.hidden = true;
-      showLogin();
-      return;
-    }
+  function getProvider(user) {
+    return user.app_metadata?.provider ||
+      user.identities?.find(identity =>
+        identity.provider
+      )?.provider ||
+      "email";
+  }
 
-    authArea.hidden = true;
-    accountProfile.hidden = false;
+  function getMetadata(user) {
+    return user.user_metadata || {};
+  }
 
-    const metadata = user.user_metadata || {};
+  function getDisplayName(user) {
+    const metadata = getMetadata(user);
 
-    const displayName =
+    return (
       metadata.display_name ||
       metadata.full_name ||
       metadata.name ||
       user.email?.split("@")[0] ||
-      "MONNT Member";
+      "MONNT Member"
+    );
+  }
 
-    const provider =
-      user.app_metadata?.provider || "email";
+  function getAvatarUrl(user) {
+    const metadata = getMetadata(user);
 
-    document.getElementById("profileName").textContent =
-      displayName;
+    return (
+      metadata.avatar_url ||
+      metadata.picture ||
+      metadata.avatar ||
+      null
+    );
+  }
 
-    document.getElementById("profileEmail").textContent =
+  function renderProfile(user, profile) {
+    const name =
+      profile?.display_name ||
+      getDisplayName(user);
+
+    const avatar =
+      profile?.avatar_url ||
+      getAvatarUrl(user);
+
+    $("profileName").textContent = name;
+    $("profileEmail").textContent =
       user.email || "ไม่พบอีเมล";
 
-    document.getElementById("profileAvatar").textContent =
-      displayName.trim().charAt(0).toUpperCase() || "M";
-
-    const providerNames = {
+    $("profileProvider").textContent = {
       email: "เข้าสู่ระบบด้วย Email",
       google: "เข้าสู่ระบบด้วย Google",
       discord: "เข้าสู่ระบบด้วย Discord"
-    };
+    }[getProvider(user)] ||
+      "เข้าสู่ระบบผ่าน " + getProvider(user);
 
-    document.getElementById("profileProvider").textContent =
-      providerNames[provider] || "เข้าสู่ระบบผ่าน " + provider;
+    editDisplayName.value = name;
+
+    const avatarElement = $("profileAvatar");
+    avatarElement.replaceChildren();
+
+    if (avatar) {
+      const img = document.createElement("img");
+      img.src = avatar;
+      img.alt = "รูปโปรไฟล์";
+      img.referrerPolicy = "no-referrer";
+
+      img.onerror = () => {
+        avatarElement.textContent =
+          name.trim().charAt(0).toUpperCase() || "M";
+      };
+
+      avatarElement.appendChild(img);
+    } else {
+      avatarElement.textContent =
+        name.trim().charAt(0).toUpperCase() || "M";
+    }
+  }
+
+  async function loadProfile(user) {
+    const requestId = ++profileRequestId;
+
+    currentUser = user;
+
+    if (!user) return;
+
+    try {
+      const { data: existing, error: readError } =
+        await supabase
+          .from("profiles")
+          .select("id, display_name, locale, avatar_url")
+          .eq("id", user.id)
+          .maybeSingle();
+
+      if (readError) throw readError;
+
+      let profile = existing;
+
+      if (!profile) {
+        const newProfile = {
+          id: user.id,
+          display_name: getDisplayName(user),
+          locale: "th",
+          avatar_url: getAvatarUrl(user)
+        };
+
+        const { data, error } = await supabase
+          .from("profiles")
+          .upsert(newProfile, { onConflict: "id" })
+          .select("id, display_name, locale, avatar_url")
+          .single();
+
+        if (error) throw error;
+
+        profile = data;
+      }
+
+      if (
+        requestId !== profileRequestId ||
+        currentUser?.id !== user.id
+      ) return;
+
+      renderProfile(user, profile);
+
+    } catch (error) {
+      console.error("MONNT profile error:", error);
+
+      if (requestId === profileRequestId) {
+        renderProfile(user, null);
+
+        showMessage(
+          "เข้าสู่ระบบแล้ว แต่โหลดโปรไฟล์ไม่สำเร็จ: " +
+          error.message,
+          "error"
+        );
+      }
+    }
+  }
+
+  function renderUser(user) {
+    if (!user) {
+      profileRequestId++;
+      currentUser = null;
+
+      authArea.hidden = false;
+      accountProfile.hidden = true;
+
+      accountDivider.hidden = false;
+      oauthButtons.hidden = false;
+
+      showLogin();
+      return;
+    }
+
+    currentUser = user;
+
+    authArea.hidden = true;
+    accountProfile.hidden = false;
 
     accountDivider.hidden = true;
     oauthButtons.hidden = true;
+
+    loadProfile(user);
   }
 
   loginForm.addEventListener("submit", async event => {
@@ -804,8 +929,9 @@
       if (error) throw error;
 
       renderUser(data.user);
-      showMessage("เข้าสู่ระบบสำเร็จ ยินดีต้อนรับกลับครับ");
       loginForm.reset();
+
+      showMessage("เข้าสู่ระบบสำเร็จ");
 
     } catch (error) {
       showMessage(
@@ -861,12 +987,12 @@
 
       if (data.session && data.user) {
         renderUser(data.user);
-        showMessage("สมัครสมาชิกสำเร็จแล้ว");
+        showMessage("สมัครสมาชิกสำเร็จ");
       } else {
-        showMessage(
-          "สมัครสมาชิกเรียบร้อยแล้ว กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชี ก่อนเข้าสู่ระบบ"
-        );
         showLogin();
+        showMessage(
+          "สมัครสมาชิกเรียบร้อยแล้ว กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชี"
+        );
       }
 
     } catch (error) {
@@ -898,9 +1024,10 @@
 
     } catch (error) {
       showMessage(
-        error.message || "ไม่สามารถเข้าสู่ระบบผ่านผู้ให้บริการนี้ได้",
+        error.message || "ไม่สามารถเข้าสู่ระบบได้",
         "error"
       );
+
       setBusy(false);
     }
   }
@@ -911,6 +1038,47 @@
 
   discordLogin.addEventListener("click", () => {
     signInWithProvider("discord");
+  });
+
+  profileEditForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (busy || !currentUser) return;
+
+    const displayName = editDisplayName.value.trim();
+
+    if (!displayName) {
+      showMessage("กรุณากรอกชื่อที่แสดง", "error");
+      return;
+    }
+
+    setBusy(true);
+    clearMessage();
+
+    try {
+      const { data, error } = await supabase
+        .from("profiles")
+        .update({
+          display_name: displayName
+        })
+        .eq("id", currentUser.id)
+        .select("id, display_name, locale, avatar_url")
+        .single();
+
+      if (error) throw error;
+
+      renderProfile(currentUser, data);
+
+      showMessage("บันทึกโปรไฟล์เรียบร้อยแล้ว");
+
+    } catch (error) {
+      showMessage(
+        "ไม่สามารถบันทึกโปรไฟล์ได้: " + error.message,
+        "error"
+      );
+    } finally {
+      setBusy(false);
+    }
   });
 
   logoutButton.addEventListener("click", async () => {
@@ -937,7 +1105,7 @@
     }
   });
 
-  // Restore existing session and monitor auth changes.
+  // Auth listener: keep callback synchronous.
   supabase.auth.onAuthStateChange((event, session) => {
     renderUser(session?.user || null);
 
@@ -946,13 +1114,12 @@
     }
   });
 
-  // Initial UI
   showLogin();
 
   supabase.auth.getSession().then(({ data, error }) => {
     if (error) {
       showMessage(
-        "ไม่สามารถตรวจสอบสถานะบัญชีได้ กรุณาลองใหม่",
+        "ไม่สามารถตรวจสอบสถานะบัญชีได้",
         "error"
       );
       return;
@@ -962,6 +1129,7 @@
   });
 
 })();
+
 </script>
 
 </body>
