@@ -67,6 +67,7 @@
     .gateway-status {
       color: var(--muted, #a99da4);
       font-size: 13px;
+      line-height: 1.6;
       margin-top: 20px;
     }
 
@@ -81,7 +82,6 @@
 <body>
 
   <main class="gateway">
-
     <section class="gateway-card">
 
       <div class="gateway-logo">
@@ -104,10 +104,13 @@
           class="cf-turnstile"
           data-sitekey="0x4AAAAAAG3CtbwPDygEfcTd"
           data-theme="dark"
+          data-callback="onTurnstileSuccess"
+          data-expired-callback="onTurnstileExpired"
+          data-error-callback="onTurnstileError"
         ></div>
       </div>
 
-      <p class="gateway-status" id="gatewayStatus">
+      <p class="gateway-status" id="gatewayStatus" role="status">
         Waiting for security verification...
       </p>
 
@@ -116,8 +119,133 @@
       </div>
 
     </section>
-
   </main>
+
+  <script>
+    "use strict";
+
+    const SUPABASE_URL =
+      "https://twuuqgzrncdbjznqmuwy.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_u1MGbjQ5cXesnTpFn1AS-A_x0bzTK03";
+
+    const VERIFY_ENDPOINT =
+      SUPABASE_URL + "/functions/v1/verify-turnstile";
+
+    const SESSION_KEY = "monnt_security_verified";
+
+    const statusElement =
+      document.getElementById("gatewayStatus");
+
+    let verificationPending = false;
+
+    function getPreferredLanguage() {
+      const match = document.cookie.match(
+        /(?:^|;\s*)monnt_lang=(en|th)(?:;|$)/
+      );
+
+      return match ? match[1] : "en";
+    }
+
+    function redirectToHomepage() {
+      const language = getPreferredLanguage();
+
+      window.location.replace("/" + language + "/");
+    }
+
+    function setStatus(message) {
+      statusElement.textContent = message;
+    }
+
+    // If already verified in this tab, continue.
+    try {
+      if (sessionStorage.getItem(SESSION_KEY) === "true") {
+        redirectToHomepage();
+      }
+    } catch (error) {
+      console.error("Session storage unavailable:", error);
+    }
+
+    // Called by Cloudflare Turnstile after successful challenge.
+    async function onTurnstileSuccess(token) {
+      if (verificationPending) {
+        return;
+      }
+
+      verificationPending = true;
+
+      setStatus("Verifying security...");
+
+      try {
+        const response = await fetch(VERIFY_ENDPOINT, {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization":
+              "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+            "x-client-info": "monnt-security-gateway"
+          },
+
+          body: JSON.stringify({
+            token: token
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            "Verification request failed: " + response.status
+          );
+        }
+
+        const result = await response.json();
+
+        if (result.success === true) {
+          sessionStorage.setItem(SESSION_KEY, "true");
+
+          setStatus("Verification successful. Redirecting...");
+
+          redirectToHomepage();
+
+          return;
+        }
+
+        setStatus(
+          "Verification failed. Please try again."
+        );
+
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
+
+      } catch (error) {
+        console.error("Security verification error:", error);
+
+        setStatus(
+          "Unable to verify right now. Please try again."
+        );
+
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
+
+      } finally {
+        verificationPending = false;
+      }
+    }
+
+    function onTurnstileExpired() {
+      setStatus("Verification expired. Please try again.");
+    }
+
+    function onTurnstileError() {
+      setStatus(
+        "Security verification error. Please reload the page."
+      );
+    }
+  </script>
 
   <script
     src="https://challenges.cloudflare.com/turnstile/v0/api.js"
