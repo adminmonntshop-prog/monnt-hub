@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="th">
 <head>
@@ -9,8 +8,9 @@
 <title>MONNT OFFICIAL — One Hub. All Services.</title>
 <link rel="icon" type="image/png" href="favicon.png?v=3">
 
-<!-- Turnstile callbacks: ต้องประกาศก่อนโหลด Cloudflare API -->
 <script>
+window.verificationInProgress = false;
+
 window.onTurnstileSuccess = async function(token) {
   const status = document.getElementById("verificationStatus");
   const gate = document.getElementById("verificationGate");
@@ -27,16 +27,32 @@ window.onTurnstileSuccess = async function(token) {
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "apikey": "sb_publishable_u1MGbjQ5cXesnTpFn1AS-A_x0bzTK03"
         },
         body: JSON.stringify({ token })
       }
     );
 
-    const result = await response.json();
+    let result;
 
-    if (!response.ok || result.success !== true) {
-      throw new Error(result.error || "Verification failed");
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error("HTTP " + response.status + ": Invalid server response");
+    }
+
+    if (!response.ok) {
+      console.error("Supabase response:", response.status, result);
+      throw new Error(
+        "HTTP " + response.status + ": " +
+        (result.error || "Server request failed")
+      );
+    }
+
+    if (result.success !== true) {
+      console.error("Turnstile verification rejected:", result);
+      throw new Error(result.error || "Turnstile verification rejected");
     }
 
     status.textContent = "ยืนยันสำเร็จ กำลังเข้าสู่เว็บไซต์...";
@@ -44,11 +60,14 @@ window.onTurnstileSuccess = async function(token) {
     gate.style.display = "none";
     main.classList.add("is-verified");
 
+    window.verificationInProgress = false;
+
   } catch (error) {
     console.error("Turnstile verification error:", error);
 
     status.textContent =
-      "ตรวจสอบไม่สำเร็จ กรุณาลองยืนยันอีกครั้ง";
+      "ตรวจสอบไม่สำเร็จ กรุณาลองอีกครั้ง (" +
+      (error.message || "Network error") + ")";
 
     window.verificationInProgress = false;
 
@@ -136,7 +155,6 @@ button,a{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 
-/* Main website */
 .shell{
   min-height:100vh;
   display:flex;
@@ -588,14 +606,8 @@ body.menu-open .drawer{transform:translateX(0)}
 
 .muted{color:var(--muted)}
 
-/* Security Verification */
-#mainSite{
-  display:none
-}
-
-#mainSite.is-verified{
-  display:flex
-}
+#mainSite{display:none}
+#mainSite.is-verified{display:flex}
 
 .verification-gate{
   min-height:100vh;
@@ -668,7 +680,8 @@ body.menu-open .drawer{transform:translateX(0)}
   min-height:22px;
   margin-top:17px;
   color:#ed6b83;
-  font-size:12px
+  font-size:12px;
+  overflow-wrap:anywhere
 }
 
 .verification-footer{
@@ -753,7 +766,6 @@ body.menu-open .drawer{transform:translateX(0)}
 
 <body>
 
-<!-- Security Verification Gate -->
 <div class="verification-gate" id="verificationGate">
   <div class="verification-card">
 
@@ -794,7 +806,6 @@ body.menu-open .drawer{transform:translateX(0)}
   </div>
 </div>
 
-<!-- Main Website -->
 <div class="shell" id="mainSite">
 
 <header class="topbar">
