@@ -654,7 +654,16 @@ body.menu-open .drawer{transform:translateX(0)}
   border-radius:16px;
   background:#b51f3d20;
   color:#ef637c;
-  font-size:25px
+}
+
+.verification-icon svg{
+  width:29px;
+  height:29px;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none
 }
 
 .verification-card h1{
@@ -774,7 +783,12 @@ body.menu-open .drawer{transform:translateX(0)}
       <span>COMMUNITY PLATFORM</span>
     </div>
 
-    <div class="verification-icon">♙</div>
+    <div class="verification-icon" aria-label="Security Shield">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
 
     <h1>Security Verification</h1>
 
@@ -816,7 +830,7 @@ body.menu-open .drawer{transform:translateX(0)}
       </svg>
     </button>
 
-    <a class="brand" href="./">
+    <a class="brand" href="#home">
       MONNT OFFICIAL
       <small>COMMUNITY PLATFORM</small>
     </a>
@@ -846,7 +860,7 @@ body.menu-open .drawer{transform:translateX(0)}
 
 <main class="main">
 
-  <section class="hero">
+  <section class="hero" id="home">
     <div class="hero-content">
 
       <div class="eyebrow" data-i18n="eyebrow">
@@ -943,7 +957,7 @@ body.menu-open .drawer{transform:translateX(0)}
   </div>
 
   <nav>
-    <a href="./" data-i18n="navHome">หน้าแรก</a>
+    <a href="#home" data-i18n="navHome">หน้าแรก</a>
     <a href="#about" data-i18n="aboutTitle">เกี่ยวกับ MONNT</a>
     <a href="#news" data-i18n="newsTitle">ข่าวสารและประกาศ</a>
     <a href="#rules" data-i18n="rulesTitle">กฎของชุมชน</a>
