@@ -1,12 +1,11 @@
-
 <!doctype html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10090d">
-<meta name="description" content="MONNT HUB — One Hub. All Services.">
-<title>MONNT HUB — One Hub. All Services.</title>
+<meta name="description" content="MONNT OFFICIAL — One Hub. All Services.">
+<title>MONNT OFFICIAL — One Hub. All Services.</title>
 
 <style>
 :root{
@@ -326,62 +325,6 @@ a{color:inherit;text-decoration:none}
   line-height:1.6
 }
 
-.health-panel{
-  margin:18px 0 0;
-  padding:16px 19px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:#151015;
-  display:flex;
-  align-items:center;
-  gap:13px
-}
-
-.health-dot{
-  width:11px;
-  height:11px;
-  flex:0 0 11px;
-  border-radius:50%;
-  background:#8d858a;
-  box-shadow:0 0 0 5px #ffffff0b
-}
-
-.health-panel[data-status="online"]{border-color:#2e9c7144}
-.health-panel[data-status="online"] .health-dot{
-  background:#38bd83;
-  box-shadow:0 0 0 5px #38bd8318
-}
-
-.health-panel[data-status="degraded"]{border-color:#d39a3b55}
-.health-panel[data-status="degraded"] .health-dot{
-  background:#e3ad4e;
-  box-shadow:0 0 0 5px #e3ad4e18
-}
-
-.health-panel[data-status="offline"]{
-  border-color:#d943605c;
-  background:#241018
-}
-
-.health-panel[data-status="offline"] .health-dot{
-  background:#e34b63;
-  box-shadow:0 0 0 5px #e34b6318
-}
-
-.health-copy{min-width:0}
-.health-copy strong{
-  display:block;
-  font-size:13px;
-  margin-bottom:4px
-}
-
-.health-copy p{
-  margin:0;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6
-}
-
 .footer{
   border-top:1px solid var(--line);
   padding:22px 20px;
@@ -568,7 +511,6 @@ body.menu-open .drawer{transform:translateX(0)}
 
 .muted{color:var(--muted)}
 
-/* วงกลมขนาดใหญ่สำหรับคอมพิวเตอร์ */
 @media(min-width:761px){
   .hero:before{
     width:600px;
@@ -640,7 +582,7 @@ body.menu-open .drawer{transform:translateX(0)}
     </button>
 
     <a class="brand" href="./">
-      MONNT
+      MONNT OFFICIAL
       <small>COMMUNITY PLATFORM</small>
     </a>
   </div>
@@ -682,7 +624,7 @@ body.menu-open .drawer{transform:translateX(0)}
       </h1>
 
       <p data-i18n="heroDesc">
-        ยินดีต้อนรับสู่ MONNT HUB ศูนย์รวมบริการ ข่าวสาร และพื้นที่ต่าง ๆ ของชุมชน MONNT ในที่เดียว
+        ยินดีต้อนรับสู่ MONNT OFFICIAL ศูนย์รวมบริการ ข่าวสาร และพื้นที่ต่าง ๆ ของชุมชน MONNT ในที่เดียว
       </p>
 
       <div class="welcome-user" id="welcomeUser">
@@ -696,17 +638,9 @@ body.menu-open .drawer{transform:translateX(0)}
     </div>
   </section>
 
-  <section class="health-panel" id="healthPanel" data-status="unknown" aria-live="polite">
-    <span class="health-dot" aria-hidden="true"></span>
-    <div class="health-copy">
-      <strong id="healthStatusLabel">สถานะบอท MDS: UNKNOWN</strong>
-      <p id="healthStatusText">กำลังตรวจสอบการเชื่อมต่อกับระบบบอท</p>
-    </div>
-  </section>
-
   <div class="section-head">
     <div>
-      <h2 data-i18n="servicesTitle">สำรวจ MONNT HUB</h2>
+      <h2 data-i18n="servicesTitle">สำรวจ MONNT OFFICIAL</h2>
       <p data-i18n="servicesDesc">เข้าถึงบริการและข้อมูลสำคัญของชุมชน</p>
     </div>
   </div>
@@ -731,18 +665,16 @@ body.menu-open .drawer{transform:translateX(0)}
       <span data-i18n="rulesDesc">อ่านแนวทางการใช้งานและกฎต่าง ๆ</span>
     </a>
 
-    
-<a
-  class="service"
-  href="https://docs.google.com/forms/d/e/1FAIpQLSdL8R6pY4Vz9r9GBQFUDF24w7RHR1VxpiyuK0E429glfLbbcg/viewform"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <div class="service-icon">↗</div>
-  <strong data-i18n="appealsTitle">ยื่นอุทธรณ์</strong>
-  <span data-i18n="appealsDesc">ช่องทางส่งคำร้องและอุทธรณ์</span>
-</a>
-
+    <a
+      class="service"
+      href="https://docs.google.com/forms/d/e/1FAIpQLSdL8R6pY4Vz9r9GBQFUDF24w7RHR1VxpiyuK0E429glfLbbcg/viewform"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <div class="service-icon">↗</div>
+      <strong data-i18n="appealsTitle">ยื่นอุทธรณ์</strong>
+      <span data-i18n="appealsDesc">ช่องทางส่งคำร้องและอุทธรณ์</span>
+    </a>
 
     <a class="service" href="#support">
       <div class="service-icon">⌘</div>
@@ -759,14 +691,14 @@ body.menu-open .drawer{transform:translateX(0)}
   </section>
 </main>
 
-<footer class="footer">© MONNT ™</footer>
+<footer class="footer">© MONNT OFFICIAL ™</footer>
 </div>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
 <aside class="drawer" id="drawer" aria-label="เมนูหลัก">
   <div class="drawer-head">
-    <strong class="brand">MONNT<small>MENU</small></strong>
+    <strong class="brand">MONNT OFFICIAL<small>MENU</small></strong>
     <button class="icon-btn" id="drawerClose" aria-label="ปิดเมนู">×</button>
   </div>
 
@@ -775,19 +707,21 @@ body.menu-open .drawer{transform:translateX(0)}
     <a href="#about" data-i18n="aboutTitle">เกี่ยวกับ MONNT</a>
     <a href="#news" data-i18n="newsTitle">ข่าวสารและประกาศ</a>
     <a href="#rules" data-i18n="rulesTitle">กฎของชุมชน</a>
+
     <a
-  href="https://docs.google.com/forms/d/e/1FAIpQLSdL8R6pY4Vz9r9GBQFUDF24w7RHR1VxpiyuK0E429glfLbbcg/viewform"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  ยื่นอุทธรณ์
-</a>
+      href="https://docs.google.com/forms/d/e/1FAIpQLSdL8R6pY4Vz9r9GBQFUDF24w7RHR1VxpiyuK0E429glfLbbcg/viewform"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      ยื่นอุทธรณ์
+    </a>
+
     <a href="#support" data-i18n="supportTitle">ศูนย์ช่วยเหลือ</a>
     <a href="#portal">Member Portal</a>
   </nav>
 
   <div class="drawer-note">
-    MONNT HUB<br>
+    MONNT OFFICIAL<br>
     One Hub. All Services.
   </div>
 </aside>
@@ -807,22 +741,20 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL='https://twuuqgzrncdbjznqmuwy.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_u1MGbjQ5cXesnTpFn1AS-A_x0bzTK03';
-const MDS_HEALTH_URL='https://twuuqgzrncdbjznqmuwy.supabase.co/functions/v1/mds-health';
 
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 
 let currentLang='th';
 let currentUser=null;
-let currentHealthStatus='unknown';
 
 const translations={
   th:{
     eyebrow:'MONNT DIGITAL ECOSYSTEM',
     heroTitle:'One Hub.<br><span>All Services.</span>',
-    heroDesc:'ยินดีต้อนรับสู่ MONNT HUB ศูนย์รวมบริการ ข่าวสาร และพื้นที่ต่าง ๆ ของชุมชน MONNT ในที่เดียว',
+    heroDesc:'ยินดีต้อนรับสู่ MONNT OFFICIAL ศูนย์รวมบริการ ข่าวสาร และพื้นที่ต่าง ๆ ของชุมชน MONNT ในที่เดียว',
     signedIn:'เข้าสู่ระบบด้วย Discord แล้ว',
-    servicesTitle:'สำรวจ MONNT HUB',
+    servicesTitle:'สำรวจ MONNT OFFICIAL',
     servicesDesc:'เข้าถึงบริการและข้อมูลสำคัญของชุมชน',
     aboutTitle:'เกี่ยวกับ MONNT',
     aboutDesc:'รู้จักชุมชนและบริการของเรา',
@@ -839,20 +771,15 @@ const translations={
     navHome:'หน้าแรก',
     signOut:'ออกจากระบบ',
     noticeInfo:'ระบบแจ้งเตือนจะเปิดใช้งานเมื่อเชื่อมต่อฐานข้อมูลส่วนนี้แล้ว',
-    portalInfo:'Member Portal จะเปิดให้ใช้งานหลังจากตั้งค่าการตรวจสอบสมาชิกและสิทธิ์เรียบร้อยแล้ว',
-    healthTitle:'สถานะบอท MDS',
-    healthOnline:'บอทออนไลน์ ระบบที่เชื่อมต่อพร้อมใช้งาน',
-    healthDegraded:'บอทเชื่อมต่อได้ไม่สมบูรณ์ บางบริการอาจขัดข้อง',
-    healthOffline:'บอทไม่ตอบสนองเกิน 5 นาที บริการที่ต้องใช้บอทหยุดชั่วคราว แต่ยังอ่านเนื้อหาทั่วไปได้',
-    healthUnknown:'ยังตรวจสอบสถานะบอทไม่ได้ กรุณาลองใหม่ภายหลัง'
+    portalInfo:'Member Portal จะเปิดให้ใช้งานหลังจากตั้งค่าการตรวจสอบสมาชิกและสิทธิ์เรียบร้อยแล้ว'
   },
 
   en:{
     eyebrow:'MONNT DIGITAL ECOSYSTEM',
     heroTitle:'One Hub.<br><span>All Services.</span>',
-    heroDesc:'Welcome to MONNT HUB — the central place for MONNT community services, updates, and member spaces.',
+    heroDesc:'Welcome to MONNT OFFICIAL — the central place for MONNT community services, updates, and member spaces.',
     signedIn:'Signed in with Discord',
-    servicesTitle:'Explore MONNT HUB',
+    servicesTitle:'Explore MONNT OFFICIAL',
     servicesDesc:'Access community services and essential information',
     aboutTitle:'About MONNT',
     aboutDesc:'Learn about our community and services',
@@ -869,60 +796,12 @@ const translations={
     navHome:'Home',
     signOut:'Sign out',
     noticeInfo:'Notifications will be enabled when this section is connected to the database.',
-    portalInfo:'Member Portal will be available after membership and permission checks are configured.',
-    healthTitle:'MDS Bot Status',
-    healthOnline:'The bot is online. Connected services are available.',
-    healthDegraded:'The bot connection is degraded. Some services may be affected.',
-    healthOffline:'The bot has not responded for over 5 minutes. Bot-dependent services are temporarily paused; general information remains available.',
-    healthUnknown:'The bot status cannot be checked right now. Please try again later.'
+    portalInfo:'Member Portal will be available after membership and permission checks are configured.'
   }
 };
 
 function t(key){
   return translations[currentLang][key]||key;
-}
-
-function renderHealth(status){
-  currentHealthStatus=status;
-
-  const key={
-    online:'healthOnline',
-    degraded:'healthDegraded',
-    offline:'healthOffline',
-    unknown:'healthUnknown'
-  }[status]||'healthUnknown';
-
-  $('healthPanel').dataset.status=status;
-
-  $('healthStatusLabel').textContent=
-    t('healthTitle')+': '+
-    (status==='online'?'ONLINE':
-     status==='degraded'?'DEGRADED':
-     status==='offline'?'OFFLINE':'UNKNOWN');
-
-  $('healthStatusText').textContent=t(key);
-}
-
-async function refreshMdsHealth(){
-  try{
-    const response=await fetch(MDS_HEALTH_URL,{
-      method:'GET',
-      cache:'no-store',
-      headers:{accept:'application/json'}
-    });
-
-    if(!response.ok)throw new Error('Health endpoint unavailable');
-
-    const data=await response.json();
-
-    if(!['online','degraded','offline','unknown'].includes(data.status)){
-      throw new Error('Invalid health response');
-    }
-
-    renderHealth(data.status);
-  }catch(error){
-    renderHealth('unknown');
-  }
 }
 
 function toast(message){
@@ -955,7 +834,6 @@ function setLang(lang){
   });
 
   $('signOutButton').textContent=t('signOut');
-  renderHealth(currentHealthStatus);
 }
 
 function renderUser(user){
@@ -1088,8 +966,6 @@ $('modal').addEventListener('click',e=>{
 
 setLang('th');
 refreshSession();
-refreshMdsHealth();
-setInterval(refreshMdsHealth,300000);
 </script>
 
 <script>
