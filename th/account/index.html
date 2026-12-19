@@ -271,6 +271,67 @@
   }
 }
 
+    
+.auth-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 5px;
+  margin-bottom: 24px;
+  background: var(--panel2);
+  border-radius: 10px;
+}
+
+.auth-switch-btn {
+  position: relative;
+  z-index: 2;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .3s ease;
+}
+
+.auth-switch-btn.active {
+  color: #fff;
+}
+
+.auth-switch-indicator {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  height: calc(100% - 10px);
+  border-radius: 8px;
+  background: var(--red);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+
+.auth-switch.register-mode .auth-switch-indicator {
+  transform: translateX(100%);
+}
+
+.auth-slider {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  overflow: hidden;
+}
+
+.auth-panel {
+  flex: 0 0 100%;
+  min-width: 100%;
+  animation: none;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+
+.auth-slider.register-mode .auth-panel {
+  transform: translateX(-100%);
+}
+
+
   </style>
 </head>
 
